@@ -1,0 +1,76 @@
+/// One row per measure, read from the model's own metadata at refresh. Nothing is typed
+/// in: a measure added to the model is listed here the next time the model refreshes.
+table 'Model Dictionary'
+	lineageTag: 0ab22f22-d1a0-5619-8986-833b3c515ac7
+
+	column Item
+		dataType: string
+		lineageTag: 05dc5c5f-f679-5e38-b5a9-d23f9ce504ee
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Item]
+
+	column Kind
+		dataType: string
+		lineageTag: 44b761a1-4724-53bc-80ae-76f5bc091959
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Kind]
+
+	column Folder
+		dataType: string
+		lineageTag: d078c56f-770d-551e-b09e-ed618d1a859f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Folder]
+
+	column Description
+		dataType: string
+		lineageTag: cb56fd98-b054-5d6f-ab02-789cfa98839c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Description]
+
+	column Draws
+		dataType: string
+		isHidden
+		lineageTag: 098f6e07-27b3-5daf-8ddc-e229fe1a4e71
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Draws]
+
+	column Lines
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a2b0eb2b-0fea-5caa-a0e5-f018f1e09c73
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Lines]
+
+	partition 'Model Dictionary' = calculated
+		mode: import
+		source =
+				VAR Items =
+				    SELECTCOLUMNS(
+				        INFO.VIEW.MEASURES(),
+				        "@Item", [Name],
+				        "@Kind", "Measure",
+				        "@Folder", IF(LEN([DisplayFolder]) = 0, [Table], [DisplayFolder]),
+				        "@Description", [Description],
+				        "@Formula", [Expression],
+				        "@Category", [DataCategory],
+				        "@Token", "[" & [Name] & "]"
+				    )
+				RETURN
+				    SELECTCOLUMNS(
+				        Items,
+				        "Item", [@Item],
+				        "Kind", [@Kind],
+				        "Folder", [@Folder],
+				        "Description", [@Description],
+				        "Draws", IF([@Category] = "ImageUrl", "an SVG image", ""),
+				        "Lines", LEN([@Formula]) - LEN(SUBSTITUTE([@Formula], UNICHAR(10), "")) + 1
+				    )
+
+	annotation PBI_Id = 6bbfe8f476605fd08e024d43bf834272

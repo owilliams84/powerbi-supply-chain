@@ -21,3 +21,7 @@ relationship 'Mode to Order Lines'
 relationship 'Outcome to Order Lines'
 	fromColumn: 'Order Lines'.'Outcome Key'
 	toColumn: Outcome.'Outcome Key'
+
+relationship 'Model Dictionary to Model Code'
+	fromColumn: 'Model Code'.Item
+	toColumn: 'Model Dictionary'.Item

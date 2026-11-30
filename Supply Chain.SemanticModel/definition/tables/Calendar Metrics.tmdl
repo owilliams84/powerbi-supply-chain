@@ -197,6 +197,7 @@ table 'Calendar Metrics'
 	measure 'Cal Weekday Colour' = IF(SELECTEDVALUE('Date'[Cal Weekday No]) >= 6, "#7C8598", "#111F38")
 		lineageTag: 77b21c4f-9dae-596a-8d40-9130f70ae6db
 
+	/// Month and year selected on the Calendar page, as text such as 'September 2017'. Reads 'All months' or 'all years' where more than one is in view.
 	measure 'Cal Month Label' = SELECTEDVALUE('Date'[Cal Month], "All months") & " " & SELECTEDVALUE('Date'[Cal Year], "all years")
 		lineageTag: 39f8fc54-6377-509c-aa31-e1b8c2f3b173
 
@@ -225,6 +226,7 @@ table 'Calendar Metrics'
 			    CALCULATE(COUNTROWS('Date'), REMOVEFILTERS('Date'), 'Date'[Cal Year] = Y) >= 365
 		lineageTag: dcdae2cf-1e1c-574c-ac3a-b1fcd6856ada
 
+	/// SVG card on the Calendar page's Day view: late orders in the selected month, the change on the same month a year earlier (a rise in red), shipped orders and the average per active day.
 	measure 'Card Cal Total Day' =
 			VAR Cur = [Late Orders]
 			VAR Prev = [Cal Value Month PY]
@@ -251,6 +253,7 @@ table 'Calendar Metrics'
 		dataCategory: ImageUrl
 		lineageTag: 98bfeed3-7839-5d46-966f-9cff86248f7f
 
+	/// SVG card on the Calendar page's Month view: late orders in the selected year, ignoring the month, with the change on the year before (same period if a part year), shipped orders and the average per active day.
 	measure 'Card Cal Total Month' =
 			CALCULATE(
 			VAR Cur = [Late Orders]
@@ -278,6 +281,7 @@ table 'Calendar Metrics'
 		dataCategory: ImageUrl
 		lineageTag: 2ce0fd21-c205-509d-bcb4-53218bc6c234
 
+	/// SVG card on the Calendar page's Quarter and Year views: late orders across all years, ignoring the month and year selection, with shipped orders and the average per active day. No comparison is shown.
 	measure 'Card Cal Total All' =
 			CALCULATE(
 			VAR Cur = [Late Orders]
@@ -298,6 +302,7 @@ table 'Calendar Metrics'
 		dataCategory: ImageUrl
 		lineageTag: 64824c96-2358-54c5-85a9-18efa8a4fdea
 
+	/// SVG card on the Calendar page's Day view: the day with the most late orders and its date, with the average per active day, the days with no late orders and that day's share of the month.
 	measure 'Card Cal Peak Day' =
 			VAR Pool = ADDCOLUMNS(VALUES('Date'[Date]), "@v", [Late Orders])
 			VAR Best = MAXX(Pool, [@v])
@@ -321,6 +326,7 @@ table 'Calendar Metrics'
 		dataCategory: ImageUrl
 		lineageTag: ea2ce096-56c5-54df-af7d-03bfaae1b817
 
+	/// SVG card on the Calendar page's Month view: the month of the selected year with the most late orders, with the average per month, the smallest month and the worst month's share of the year.
 	measure 'Card Cal Peak Month' =
 			CALCULATE(
 			VAR Pool = FILTER(ADDCOLUMNS(SUMMARIZE('Date', 'Date'[Cal Month No], 'Date'[Cal Month], 'Date'[Cal Month Short]), "@v", [Late Orders]), [@v] > 0)
@@ -345,6 +351,7 @@ table 'Calendar Metrics'
 		dataCategory: ImageUrl
 		lineageTag: 23f1551f-baae-5442-bb73-c646d17a6eaf
 
+	/// SVG card on the Calendar page's Quarter view: the single quarter with the most late orders across all years, with the average per quarter and the Q4 and Q1 shares of late orders, counted over whole years only.
 	measure 'Card Cal Peak Quarter' =
 			CALCULATE(
 			VAR Pool = FILTER(ADDCOLUMNS(SUMMARIZE('Date', 'Date'[Cal Quarter Key], 'Date'[Cal Quarter Label]), "@v", [Late Orders]), [@v] > 0)
@@ -372,6 +379,7 @@ table 'Calendar Metrics'
 		dataCategory: ImageUrl
 		lineageTag: 08202b05-4429-56ba-a994-f4e18e2be456
 
+	/// SVG card on the Calendar page's Year view: the whole year with the most late orders, with the average per year and the change in the latest and the second whole year on the year before each. Part years are left out.
 	measure 'Card Cal Peak Year' =
 			CALCULATE(
 			VAR AllYears = FILTER(ADDCOLUMNS(VALUES('Date'[Cal Year]), "@v", [Late Orders]), [@v] > 0)
@@ -404,12 +412,14 @@ table 'Calendar Metrics'
 		dataCategory: ImageUrl
 		lineageTag: c5340ac5-bd85-5b16-9f38-0249a56a6e88
 
+	/// Title of the calendar on the Day view: the selected month and year, its late orders and the number of active days. Follows the month and year selection.
 	measure 'Title Cal Day' =
 			VAR Cur = [Late Orders]
 			RETURN
 			    [Cal Month Label] & ": " & SWITCH(TRUE(), Cur >= 1000000, FORMAT(Cur / 1000000, "0.00") & "M", Cur >= 10000, FORMAT(Cur / 1000, "0.0") & "k", FORMAT(Cur, "#,0")) & " late orders" & " across " & [Cal Active Days] & " active days" 
 		lineageTag: 9a061a7b-83e1-5f24-97b4-49dd23ca7354
 
+	/// Title of the calendar on the Month view: the selected year, its late orders and the month with the most. Ignores the month selection.
 	measure 'Title Cal Month' =
 			CALCULATE(
 			VAR Pool = ADDCOLUMNS(SUMMARIZE('Date', 'Date'[Cal Month No], 'Date'[Cal Month]), "@v", [Late Orders])
@@ -419,6 +429,7 @@ table 'Calendar Metrics'
 			    SELECTEDVALUE('Date'[Cal Year]) & ": " & SWITCH(TRUE(), Cur >= 1000000, FORMAT(Cur / 1000000, "0.00") & "M", Cur >= 10000, FORMAT(Cur / 1000, "0.0") & "k", FORMAT(Cur, "#,0")) & " late orders" & ", and " & MINX(FILTER(Pool, [@v] = Best), 'Date'[Cal Month]) & " was the worst month" , REMOVEFILTERS('Date'[Cal Month]))
 		lineageTag: e81efc00-78a0-5219-b176-2427a146ab45
 
+	/// Title of the calendar on the Quarter view: the quarter of the year (Q1 to Q4) with the largest share of all late orders, counted over whole years only. Ignores the month and year selection.
 	measure 'Title Cal Quarter' =
 			CALCULATE(
 			VAR WholeYears = FILTER(VALUES('Date'[Cal Year]), VAR Yr = 'Date'[Cal Year] RETURN CALCULATE(COUNTROWS('Date'), REMOVEFILTERS('Date'), 'Date'[Cal Year] = Yr) >= 365)
@@ -431,6 +442,7 @@ table 'Calendar Metrics'
 			        & IF(PartYears > 0, " (whole years only)", "") , REMOVEFILTERS('Date'[Cal Month], 'Date'[Cal Year]))
 		lineageTag: b5375afa-1778-5aad-af46-4319ba8402ca
 
+	/// Title of the calendar on the Year view: late orders in the latest whole year and the change on the first whole year. Part years are left out. Ignores the month and year selection.
 	measure 'Title Cal Year' =
 			CALCULATE(
 			VAR AllYears = FILTER(ADDCOLUMNS(VALUES('Date'[Cal Year]), "@v", [Late Orders]), [@v] > 0)
@@ -448,6 +460,7 @@ table 'Calendar Metrics'
 			        & IF(PartYears > 0, " (whole years only)", "") , REMOVEFILTERS('Date'[Cal Month], 'Date'[Cal Year]))
 		lineageTag: 5cf15a6e-4001-5cbd-9bd7-724b501298a6
 
+	/// Title of the weekday bars on the Calendar page: the weekday with the highest late orders per active day in the period on screen, or 'Nothing in this period' where there are none.
 	measure 'Title Cal Weekday' =
 			VAR Pool = FILTER(ADDCOLUMNS(SUMMARIZE('Date', 'Date'[Cal Weekday No], 'Date'[Cal Day Name]), "@v", [Cal Avg per Active Day]), [@v] > 0)
 			VAR Best = MAXX(Pool, [@v])
@@ -455,6 +468,7 @@ table 'Calendar Metrics'
 			    IF(ISEMPTY(Pool), "Nothing in this period", MINX(FILTER(Pool, [@v] = Best), 'Date'[Cal Day Name]) & "s run highest per active day")
 		lineageTag: 7f63d5f7-db16-5103-9593-9d0359b5d41a
 
+	/// Sentence under the Calendar page heading on the Day view: late orders and shipped orders for the selected month, the change on the same month a year earlier, the worst day and the days with no late orders.
 	measure 'Standfirst Cal Day' =
 			VAR Cur = [Late Orders]
 			VAR Prev = [Cal Value Month PY]
@@ -472,6 +486,7 @@ table 'Calendar Metrics'
 			        & " days had no late orders." 
 		lineageTag: d4eccc44-9a02-5c51-8c9f-26c53800f4c8
 
+	/// Sentence under the Calendar page heading on the Month view: late and shipped orders for the selected year, the change on the year before and the worst month's share of the year. Ignores the month selection.
 	measure 'Standfirst Cal Month' =
 			CALCULATE(
 			VAR Cur = [Late Orders]
@@ -486,6 +501,7 @@ table 'Calendar Metrics'
 			        & " of the year" & IF([Cal Year Is Whole], "", " to date") & ". Switch to Day to open a month." , REMOVEFILTERS('Date'[Cal Month]))
 		lineageTag: 956b6336-0c88-522a-a18d-ab9983b95eae
 
+	/// Sentence under the Calendar page heading on the Quarter view: the span of years with late orders, their late and shipped orders, and how to read the grid. Ignores the month and year selection.
 	measure 'Standfirst Cal Quarter' =
 			CALCULATE(
 			VAR Cur = [Late Orders]
@@ -495,6 +511,7 @@ table 'Calendar Metrics'
 			        & ". Read across a row for the shape of a year, down a column for the same quarter year on year." , REMOVEFILTERS('Date'[Cal Month], 'Date'[Cal Year]))
 		lineageTag: 48b1c1db-ce4f-5083-8dae-51642bcdaedc
 
+	/// Sentence under the Calendar page heading on the Year view: the number of years with late orders and their late and shipped orders. Ignores the month and year selection.
 	measure 'Standfirst Cal Year' =
 			CALCULATE(
 			VAR Cur = [Late Orders]

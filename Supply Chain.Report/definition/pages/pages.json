@@ -6,7 +6,8 @@
     "pgProducts",
     "pgMarkets",
     "pgQuality",
-    "pgCalendar"
+    "pgCalendar",
+    "pgDefinitions"
   ],
   "activePageName": "pgOverview"
 }

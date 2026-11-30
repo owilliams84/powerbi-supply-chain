@@ -19,3 +19,7 @@ ref table Outcome
 ref table 'Order Lines'
 ref table Metrics
 ref table 'Calendar Metrics'
+ref table 'Model Dictionary'
+ref table 'Model Code'
+ref table 'Model Lineage'
+ref table 'Dictionary Metrics'

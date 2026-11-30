@@ -3,6 +3,7 @@
 table Metrics
 	lineageTag: f5872b66-358f-5ff5-9878-ff69c147257e
 
+	/// Count of order lines, on every order including cancelled ones.
 	measure 'Order Lines' = COUNTROWS('Order Lines')
 		formatString: #,0
 		lineageTag: 03acfbcc-94d1-5695-a3c1-cabd06c10902
@@ -12,6 +13,7 @@ table Metrics
 		formatString: #,0
 		lineageTag: 5dec7b40-c367-5864-9b0f-a012a2c1c0ad
 
+	/// Sum of quantity across order lines, on every order including cancelled ones.
 	measure Units = SUM('Order Lines'[Quantity])
 		formatString: #,0
 		lineageTag: 2287c196-e6b0-589d-8a32-c4068b875573
@@ -21,10 +23,12 @@ table Metrics
 		formatString: 0.00
 		lineageTag: ab58342d-1dd0-5b16-87fe-9c6cfda67160
 
+	/// Distinct products appearing on order lines, cancelled orders included.
 	measure 'Products Sold' = DISTINCTCOUNT('Order Lines'[Product Key])
 		formatString: #,0
 		lineageTag: cff246af-cfa2-51b2-b83c-557f29b5952d
 
+	/// Distinct customers appearing on order lines, cancelled orders included.
 	measure Customers = DISTINCTCOUNT('Order Lines'[Customer Key])
 		formatString: #,0
 		lineageTag: fc16665b-7921-5a0e-a85c-9ffc4521b94c
@@ -40,14 +44,17 @@ table Metrics
 		formatString: \$#,0
 		lineageTag: b66fb79a-2062-563b-927b-da690eeca44c
 
+	/// Gross Sales (source column) less Net Sales: how much summing the source's 'Sales' column exceeds revenue, through discounts and cancelled orders.
 	measure Overstatement = [Gross Sales (source column)] - [Net Sales]
 		formatString: \$#,0
 		lineageTag: 5f5807b3-1c15-5dbb-84ff-aad8f2287280
 
+	/// Overstatement divided by Net Sales.
 	measure 'Overstatement %' = DIVIDE([Overstatement], [Net Sales])
 		formatString: 0.0%
 		lineageTag: 0e01936b-6012-5f79-8d61-225b4b3551cd
 
+	/// Sum of the discount amount on order lines, shipped orders only (cancelled and suspected-fraud orders left out).
 	measure Discount = CALCULATE(SUM('Order Lines'[Discount]), KEEPFILTERS('Outcome'[Is Cancelled] = "No"))
 		formatString: \$#,0
 		lineageTag: 1c4aa0d7-1caf-51b9-af66-655fc18e9422
@@ -62,18 +69,22 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: b0db79d6-a9c7-5dc1-9d49-c03eb7c23528
 
+	/// Sum of the source's profit column on order lines, shipped orders only (cancelled and suspected-fraud orders left out).
 	measure Profit = CALCULATE(SUM('Order Lines'[Profit]), KEEPFILTERS('Outcome'[Is Cancelled] = "No"))
 		formatString: \$#,0
 		lineageTag: dfb6d310-13cd-589d-ab0c-14938307c777
 
+	/// Profit divided by Net Sales, shipped orders only.
 	measure 'Margin %' = DIVIDE([Profit], [Net Sales])
 		formatString: 0.0%
 		lineageTag: cf11fd8a-2923-5e55-9571-d28223a11ae0
 
+	/// Net Sales divided by the number of shipped orders.
 	measure 'Average Order Value' = DIVIDE([Net Sales], CALCULATE([Orders], KEEPFILTERS('Outcome'[Is Cancelled] = "No")))
 		formatString: \$#,0.00
 		lineageTag: e73498dc-4b63-5474-a62c-18e6a8970d06
 
+	/// Count of order lines with profit below zero, on shipped orders only.
 	measure 'Loss-Making Lines' = CALCULATE([Order Lines], KEEPFILTERS('Outcome'[Is Cancelled] = "No"), KEEPFILTERS('Order Lines'[Profit] < 0))
 		formatString: #,0
 		lineageTag: 300def9b-2f78-56db-a2a4-5967988f2965
@@ -89,22 +100,27 @@ table Metrics
 		formatString: #,0
 		lineageTag: b38aade6-be39-5d8e-87be-60f2c4ffe75c
 
+	/// Sum of the net sales amount on orders that did not ship (cancelled and suspected fraud). None of it is counted in Net Sales.
 	measure 'Cancelled Value' = CALCULATE(SUM('Order Lines'[Net Sales]), KEEPFILTERS('Outcome'[Is Cancelled] = "Yes"))
 		formatString: \$#,0
 		lineageTag: df2b6952-dc56-5258-aa80-50b3a7eedc68
 
+	/// Cancelled Orders divided by all orders. Suspected-fraud orders count as cancelled.
 	measure 'Cancellation Rate %' = DIVIDE([Cancelled Orders], [Orders])
 		formatString: 0.0%
 		lineageTag: 15b30c1f-8ea0-52dd-9315-cf9c634e19c5
 
+	/// Distinct orders whose order status is suspected fraud.
 	measure 'Suspected Fraud Orders' = CALCULATE([Orders], KEEPFILTERS('Outcome'[Is Suspected Fraud] = "Yes"))
 		formatString: #,0
 		lineageTag: 2a07739b-63d3-59a2-95d3-734869ed9e65
 
+	/// Distinct orders that were not cancelled or flagged as suspected fraud.
 	measure 'Shipped Orders' = CALCULATE([Orders], KEEPFILTERS('Outcome'[Is Cancelled] = "No"))
 		formatString: #,0
 		lineageTag: 12b4a1af-d7fe-582d-b1ce-6aa232d45197
 
+	/// Distinct shipped orders whose delivery status in the source says late. Cancelled orders are never counted.
 	measure 'Late Orders' = CALCULATE([Orders], KEEPFILTERS('Outcome'[Is Cancelled] = "No"), KEEPFILTERS('Order Lines'[Is Late] = "Yes"))
 		formatString: #,0
 		lineageTag: 22964fea-cc08-5ace-941e-bec7d418dd4b
@@ -120,6 +136,7 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: e472fe42-c524-5d62-a62d-d08af4ff3c62
 
+	/// Distinct shipped orders that took fewer days than promised (days late below zero).
 	measure 'Early Orders' = CALCULATE([Orders], KEEPFILTERS('Outcome'[Is Cancelled] = "No"), KEEPFILTERS('Order Lines'[Days Late] < 0))
 		formatString: #,0
 		lineageTag: 3688daca-3554-5ca1-bb57-ab410fcbaac7
@@ -135,6 +152,7 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: 04c78955-24cc-5b2e-8788-91d468cc0ab3
 
+	/// Distinct cancelled or suspected-fraud orders whose own day columns show more actual days than promised. They never shipped, so no late measure counts them.
 	measure 'Cancelled but Late by Their Dates' = CALCULATE([Orders], KEEPFILTERS('Outcome'[Is Cancelled] = "Yes"), KEEPFILTERS('Order Lines'[Days Late] > 0))
 		formatString: #,0
 		lineageTag: 3fe4cb02-dace-54fa-bba1-8b7a8e267eb6
@@ -150,6 +168,7 @@ table Metrics
 		formatString: 0.00
 		lineageTag: 6b0b5910-0972-5e15-a048-53931d950f40
 
+	/// Mean days promised per order, shipped orders only. Each order counts once, however many lines it has.
 	measure 'Average Promised Days' =
 			AVERAGEX(
 			    CALCULATETABLE(
@@ -181,6 +200,7 @@ table Metrics
 		formatString: \$#,0
 		lineageTag: af31f687-5966-592d-9402-cf9bb28e4942
 
+	/// Net Sales for January to September in the same period a year earlier. Blank in the first year.
 	measure 'Net Sales Jan-Sep PY' = CALCULATE([Net Sales Jan-Sep], DATEADD('Date'[Date], -1, YEAR))
 		formatString: \$#,0
 		lineageTag: 8167b58a-1d90-5bb4-8f3a-0d39e544fd33

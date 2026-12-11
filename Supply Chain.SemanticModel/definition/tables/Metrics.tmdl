@@ -223,6 +223,24 @@ table Metrics
 			    )
 		lineageTag: 146f541a-dbfa-50b2-a00a-5f9a60e87255
 
+	/// Report helper for the About page: the first and last order dates, the number of orders and
+	/// the countries they went to, read from the data so the line never goes stale.
+	measure 'About Data Coverage' =
+			VAR FromDate = CALCULATE(MIN('Order Lines'[Date]), REMOVEFILTERS())
+			VAR ToDate = CALCULATE(MAX('Order Lines'[Date]), REMOVEFILTERS())
+			VAR AllOrders = CALCULATE([Orders], REMOVEFILTERS())
+			VAR Countries = COUNTROWS(CALCULATETABLE(SUMMARIZE('Order Lines', 'Geography'[Country]), REMOVEFILTERS()))
+			RETURN
+			    IF(
+			        ISBLANK(ToDate),
+			        "No orders loaded.",
+			        "Order dates " & FORMAT(FromDate, "d mmm yyyy") & " to " & FORMAT(ToDate, "d mmm yyyy")
+			            & " · " & FORMAT(AllOrders, "#,0") & " orders to " & Countries & " countries"
+			    )
+		isHidden
+		displayFolder: Report visuals
+		lineageTag: 5ec47b0b-5f11-5c73-b32f-8864c974d990
+
 	column Column
 		dataType: string
 		isHidden

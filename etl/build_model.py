@@ -339,6 +339,26 @@ MEASURES = [
      "A label for the period on screen: '2016', or 'Jan 2015 to Jan 2018'."),
 ]
 
+# Hidden helpers for the report's own pages: (name, dax, format, description, display folder).
+# Hidden, so they stay out of the field list and off the Metric definitions page.
+HIDDEN_MEASURES = [
+    ("About Data Coverage",
+     "VAR FromDate = CALCULATE(MIN('Order Lines'[Date]), REMOVEFILTERS())\n"
+     "VAR ToDate = CALCULATE(MAX('Order Lines'[Date]), REMOVEFILTERS())\n"
+     "VAR AllOrders = CALCULATE([Orders], REMOVEFILTERS())\n"
+     "VAR Countries = COUNTROWS(CALCULATETABLE(SUMMARIZE('Order Lines', 'Geography'[Country]), REMOVEFILTERS()))\n"
+     "RETURN\n"
+     "    IF(\n"
+     "        ISBLANK(ToDate),\n"
+     "        \"No orders loaded.\",\n"
+     "        \"Order dates \" & FORMAT(FromDate, \"d mmm yyyy\") & \" to \" & FORMAT(ToDate, \"d mmm yyyy\")\n"
+     "            & \" \u00b7 \" & FORMAT(AllOrders, \"#,0\") & \" orders to \" & Countries & \" countries\"\n"
+     "    )", None,
+     "Report helper for the About page: the first and last order dates, the number of orders and\n"
+     "the countries they went to, read from the data so the line never goes stale.",
+     "Report visuals"),
+]
+
 
 def m_partition(name: str, file: str, spec: dict, local: bool) -> list[str]:
     if local:
@@ -405,7 +425,9 @@ def write_metrics() -> None:
                  "a table needs one. Every number on the report comes from here.", 0)
     lines.append("table Metrics")
     lines.append(f"\tlineageTag: {tag('table', 'Metrics')}")
-    for name, dax, fmt, d in MEASURES:
+    for spec in MEASURES + HIDDEN_MEASURES:
+        name, dax, fmt, d = spec[:4]
+        folder = spec[4] if len(spec) > 4 else None     # only HIDDEN_MEASURES carry one
         lines.append("")
         lines += doc(d, 1)
         body = dax.split("\n")
@@ -417,6 +439,10 @@ def write_metrics() -> None:
                 lines.append(("\t\t\t" + b) if b.strip() else "\t\t\t")
         if fmt:
             lines.append(f"\t\tformatString: {fmt}")
+        if spec in HIDDEN_MEASURES:
+            lines.append("\t\tisHidden")
+        if folder:
+            lines.append(f"\t\tdisplayFolder: {folder}")
         lines.append(f"\t\tlineageTag: {tag('measure', name)}")
     lines.append("")
     lines.append("\tcolumn Column")

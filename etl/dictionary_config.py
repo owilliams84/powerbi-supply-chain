@@ -4,4 +4,4 @@ measures that had none. Everything else is etl/milestone_dictionary.py."""
 import milestone_dictionary as md
 from definitions_config import DESCRIPTIONS
 
-DICTIONARY = md.Config(ref="07 / DEFINITIONS", default_item="Late Rate %", descriptions=DESCRIPTIONS)
+DICTIONARY = md.Config(ref="08 / DEFINITIONS", default_item="Late Rate %", descriptions=DESCRIPTIONS)

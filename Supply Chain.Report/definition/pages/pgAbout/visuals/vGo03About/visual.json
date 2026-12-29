@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "vGo03About",
   "position": {
-    "x": 1272,
+    "x": 918,
     "y": 314,
     "z": 122,
     "width": 130,

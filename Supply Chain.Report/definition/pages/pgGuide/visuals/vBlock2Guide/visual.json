@@ -6,7 +6,7 @@
     "y": 140,
     "z": 102,
     "width": 400,
-    "height": 705,
+    "height": 736,
     "tabOrder": 102
   },
   "visual": {
@@ -530,6 +530,48 @@
                   },
                   {
                     "value": "Shade ranks each cell against the others shown. The grid does not respond to hover or click.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "3pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "07  Delivery in motion",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Pick a year, top right, and the dots set off again.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"

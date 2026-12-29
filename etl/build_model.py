@@ -24,6 +24,7 @@ import milestone_dictionary
 from dictionary_config import DICTIONARY
 
 import milestone_calendar
+import track_model
 from calendar_config import CALENDAR
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -545,6 +546,9 @@ def main() -> None:
     n_calendar = len(milestone_calendar.measures(CALENDAR))
     print(f"  + Calendar Metrics: {n_calendar} measures, "
           f"{len(milestone_calendar.date_columns(CALENDAR))} calculated date columns")
+
+    # Page 07, Delivery in Motion: its own measure table.
+    track_model.install_model(DEFN, lambda *p: tag("track", *p))
 
     # The Metric definitions page: descriptions for every measure, three calculated tables
     # over the model's own metadata, and the page's measure table. Last, so it sees it all.

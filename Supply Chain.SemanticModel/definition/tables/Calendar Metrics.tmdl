@@ -22,7 +22,7 @@ table 'Calendar Metrics'
 	measure 'Cal Colour Day' =
 			VAR Band = [Cal Band Day]
 			RETURN
-			    IF(NOT ISBLANK(Band), SWITCH(Band, 1, "#E6E9F1", 2, "#BCC1D2", 3, "#7C8598", 4, "#3E4A66", 5, "#111F38", "#F4F6FA"))
+			    IF(NOT ISBLANK(Band), SWITCH(Band, 1, "#E5E5EA", 2, "#C7C7CC", 3, "#636366", 4, "#3A3A3C", 5, "#000000", "#F5F5F7"))
 		lineageTag: 75a16ddb-c0a2-5888-afcd-ea3d89056404
 
 	/// One calendar cell at the Day grain, drawn at 112x88.
@@ -30,7 +30,7 @@ table 'Calendar Metrics'
 			VAR Band = [Cal Band Day]
 			VAR V = [Late Orders]
 			VAR Cnt = [Shipped Orders]
-			VAR Fg = SWITCH(TRUE(), Band = 0, "#667284", Band >= 3, "#FFFFFF", "#0A0917")
+			VAR Fg = SWITCH(TRUE(), Band = 0, "#636366", Band >= 3, "#FFFFFF", "#000000")
 			VAR Bg = [Cal Colour Day]
 			VAR Svg =
 			    "<svg xmlns='http://www.w3.org/2000/svg' width='112' height='88' viewBox='0 0 112 88' font-family='Segoe UI, sans-serif'>"
@@ -38,7 +38,7 @@ table 'Calendar Metrics'
 			        & "<text x='8' y='17' font-size='11.5' font-weight='600' fill='" & Fg & "' opacity='0.85'>" & FORMAT(DAY(SELECTEDVALUE('Date'[Date])), "00") & "</text>"
 			        & IF(
 			            Band = 0,
-			            "<text x='56' y='49' font-size='13' text-anchor='middle' fill='#667284'>&#8211;</text>",
+			            "<text x='56' y='49' font-size='13' text-anchor='middle' fill='#636366'>&#8211;</text>",
 			            "<text x='56' y='50' font-size='17' font-weight='700' text-anchor='middle' fill='" & Fg & "'>" & SWITCH(TRUE(), V >= 1000000, FORMAT(V / 1000000, "0.00") & "M", V >= 10000, FORMAT(V / 1000, "0.0") & "k", FORMAT(V, "#,0")) & "</text>"
 			                & "<text x='104' y='80' font-size='10.5' text-anchor='end' fill='" & Fg & "' opacity='0.8'>" & FORMAT(Cnt, "#,0") & IF(Cnt = 1, " shipped", " shipped") & "</text>"
 			        )
@@ -67,7 +67,7 @@ table 'Calendar Metrics'
 	measure 'Cal Colour Month' =
 			VAR Band = [Cal Band Month]
 			RETURN
-			    IF(NOT ISBLANK(Band), SWITCH(Band, 1, "#E6E9F1", 2, "#BCC1D2", 3, "#7C8598", 4, "#3E4A66", 5, "#111F38", "#F4F6FA"))
+			    IF(NOT ISBLANK(Band), SWITCH(Band, 1, "#E5E5EA", 2, "#C7C7CC", 3, "#636366", 4, "#3A3A3C", 5, "#000000", "#F5F5F7"))
 		lineageTag: 5de75101-ab59-578c-bcd5-9f68851fad3d
 
 	/// One calendar cell at the Month grain, drawn at 266x138.
@@ -75,7 +75,7 @@ table 'Calendar Metrics'
 			VAR Band = [Cal Band Month]
 			VAR V = [Late Orders]
 			VAR Cnt = [Shipped Orders]
-			VAR Fg = SWITCH(TRUE(), Band = 0, "#667284", Band >= 3, "#FFFFFF", "#0A0917")
+			VAR Fg = SWITCH(TRUE(), Band = 0, "#636366", Band >= 3, "#FFFFFF", "#000000")
 			VAR Bg = [Cal Colour Month]
 			VAR Svg =
 			    "<svg xmlns='http://www.w3.org/2000/svg' width='266' height='138' viewBox='0 0 266 138' font-family='Segoe UI, sans-serif'>"
@@ -83,7 +83,7 @@ table 'Calendar Metrics'
 			        & "<text x='8' y='17' font-size='11.5' font-weight='600' fill='" & Fg & "' opacity='0.85'>" & SELECTEDVALUE('Date'[Cal Month Short]) & "</text>"
 			        & IF(
 			            Band = 0,
-			            "<text x='133' y='74' font-size='13' text-anchor='middle' fill='#667284'>&#8211;</text>",
+			            "<text x='133' y='74' font-size='13' text-anchor='middle' fill='#636366'>&#8211;</text>",
 			            "<text x='133' y='75' font-size='17' font-weight='700' text-anchor='middle' fill='" & Fg & "'>" & SWITCH(TRUE(), V >= 1000000, FORMAT(V / 1000000, "0.00") & "M", V >= 10000, FORMAT(V / 1000, "0.0") & "k", FORMAT(V, "#,0")) & "</text>"
 			                & "<text x='258' y='130' font-size='10.5' text-anchor='end' fill='" & Fg & "' opacity='0.8'>" & FORMAT(Cnt, "#,0") & IF(Cnt = 1, " shipped", " shipped") & "</text>"
 			        )
@@ -112,7 +112,7 @@ table 'Calendar Metrics'
 	measure 'Cal Colour Quarter' =
 			VAR Band = [Cal Band Quarter]
 			RETURN
-			    IF(NOT ISBLANK(Band), SWITCH(Band, 1, "#E6E9F1", 2, "#BCC1D2", 3, "#7C8598", 4, "#3E4A66", 5, "#111F38", "#F4F6FA"))
+			    IF(NOT ISBLANK(Band), SWITCH(Band, 1, "#E5E5EA", 2, "#C7C7CC", 3, "#636366", 4, "#3A3A3C", 5, "#000000", "#F5F5F7"))
 		lineageTag: 9f1e236b-ff12-5d5b-8441-2f47be2cd4b7
 
 	/// One calendar cell at the Quarter grain, drawn at 196x138.
@@ -120,7 +120,7 @@ table 'Calendar Metrics'
 			VAR Band = [Cal Band Quarter]
 			VAR V = [Late Orders]
 			VAR Cnt = [Shipped Orders]
-			VAR Fg = SWITCH(TRUE(), Band = 0, "#667284", Band >= 3, "#FFFFFF", "#0A0917")
+			VAR Fg = SWITCH(TRUE(), Band = 0, "#636366", Band >= 3, "#FFFFFF", "#000000")
 			VAR Bg = [Cal Colour Quarter]
 			VAR Svg =
 			    "<svg xmlns='http://www.w3.org/2000/svg' width='196' height='138' viewBox='0 0 196 138' font-family='Segoe UI, sans-serif'>"
@@ -128,7 +128,7 @@ table 'Calendar Metrics'
 			        & "<text x='8' y='17' font-size='11.5' font-weight='600' fill='" & Fg & "' opacity='0.85'>" & SELECTEDVALUE('Date'[Cal Quarter Label]) & "</text>"
 			        & IF(
 			            Band = 0,
-			            "<text x='98' y='74' font-size='13' text-anchor='middle' fill='#667284'>&#8211;</text>",
+			            "<text x='98' y='74' font-size='13' text-anchor='middle' fill='#636366'>&#8211;</text>",
 			            "<text x='98' y='75' font-size='17' font-weight='700' text-anchor='middle' fill='" & Fg & "'>" & SWITCH(TRUE(), V >= 1000000, FORMAT(V / 1000000, "0.00") & "M", V >= 10000, FORMAT(V / 1000, "0.0") & "k", FORMAT(V, "#,0")) & "</text>"
 			                & "<text x='188' y='130' font-size='10.5' text-anchor='end' fill='" & Fg & "' opacity='0.8'>" & FORMAT(Cnt, "#,0") & IF(Cnt = 1, " shipped", " shipped") & "</text>"
 			        )
@@ -157,7 +157,7 @@ table 'Calendar Metrics'
 	measure 'Cal Colour Year' =
 			VAR Band = [Cal Band Year]
 			RETURN
-			    IF(NOT ISBLANK(Band), SWITCH(Band, 1, "#E6E9F1", 2, "#BCC1D2", 3, "#7C8598", 4, "#3E4A66", 5, "#111F38", "#F4F6FA"))
+			    IF(NOT ISBLANK(Band), SWITCH(Band, 1, "#E5E5EA", 2, "#C7C7CC", 3, "#636366", 4, "#3A3A3C", 5, "#000000", "#F5F5F7"))
 		lineageTag: 42131122-1124-5848-af4c-f19cdd2281be
 
 	/// One calendar cell at the Year grain, drawn at 196x230.
@@ -165,7 +165,7 @@ table 'Calendar Metrics'
 			VAR Band = [Cal Band Year]
 			VAR V = [Late Orders]
 			VAR Cnt = [Shipped Orders]
-			VAR Fg = SWITCH(TRUE(), Band = 0, "#667284", Band >= 3, "#FFFFFF", "#0A0917")
+			VAR Fg = SWITCH(TRUE(), Band = 0, "#636366", Band >= 3, "#FFFFFF", "#000000")
 			VAR Bg = [Cal Colour Year]
 			VAR Svg =
 			    "<svg xmlns='http://www.w3.org/2000/svg' width='196' height='230' viewBox='0 0 196 230' font-family='Segoe UI, sans-serif'>"
@@ -173,7 +173,7 @@ table 'Calendar Metrics'
 			        & "<text x='8' y='17' font-size='11.5' font-weight='600' fill='" & Fg & "' opacity='0.85'>" & FORMAT(SELECTEDVALUE('Date'[Cal Year]), "0") & "</text>"
 			        & IF(
 			            Band = 0,
-			            "<text x='98' y='120' font-size='13' text-anchor='middle' fill='#667284'>&#8211;</text>",
+			            "<text x='98' y='120' font-size='13' text-anchor='middle' fill='#636366'>&#8211;</text>",
 			            "<text x='98' y='121' font-size='17' font-weight='700' text-anchor='middle' fill='" & Fg & "'>" & SWITCH(TRUE(), V >= 1000000, FORMAT(V / 1000000, "0.00") & "M", V >= 10000, FORMAT(V / 1000, "0.0") & "k", FORMAT(V, "#,0")) & "</text>"
 			                & "<text x='188' y='222' font-size='10.5' text-anchor='end' fill='" & Fg & "' opacity='0.8'>" & FORMAT(Cnt, "#,0") & IF(Cnt = 1, " shipped", " shipped") & "</text>"
 			        )
@@ -194,7 +194,7 @@ table 'Calendar Metrics'
 		lineageTag: 5bd18c78-8354-5d0f-a9bc-fa692fae38ef
 
 	/// Weekends in slate on the weekday bars.
-	measure 'Cal Weekday Colour' = IF(SELECTEDVALUE('Date'[Cal Weekday No]) >= 6, "#7C8598", "#111F38")
+	measure 'Cal Weekday Colour' = IF(SELECTEDVALUE('Date'[Cal Weekday No]) >= 6, "#8E8E93", "#000000")
 		lineageTag: 77b21c4f-9dae-596a-8d40-9130f70ae6db
 
 	/// Month and year selected on the Calendar page, as text such as 'September 2017'. Reads 'All months' or 'all years' where more than one is in view.
@@ -239,14 +239,14 @@ table 'Calendar Metrics'
 			    )
 			VAR Svg =
 			    "<svg xmlns='http://www.w3.org/2000/svg' width='476' height='152' viewBox='0 0 476 152' font-family='Segoe UI, sans-serif'>"
-			    & "<rect x='0.5' y='0.5' width='475' height='151' rx='4' fill='#FFFFFF' stroke='#E3E7EF'/><rect width='3' height='152' fill='#C9A227'/>"
-			    & "<text x='16' y='24' font-size='11' font-weight='700' fill='#667284' letter-spacing='0.4'>" & "LATE ORDERS IN VIEW" & "</text>"
-			    & "<g transform='translate(16 33) scale(0.625)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#111F38'><circle cx='24' cy='24' r='18'/></g><g stroke='#C9A227'><path d='M24 13v11l7 5'/></g></g></g>"
-			    & "<text x='56' y='58' font-size='28' font-weight='700' fill='#0A0917'>" & SWITCH(TRUE(), Cur >= 1000000, FORMAT(Cur / 1000000, "0.00") & "M", Cur >= 10000, FORMAT(Cur / 1000, "0.0") & "k", FORMAT(Cur, "#,0")) & "</text>"
-			    & "<text x='16' y='77' font-size='11.5' fill='#667284'>" & NoteText & "</text>"
-			    & "<line x1='16' y1='90' x2='460' y2='90' stroke='#E3E7EF'/>"
-			    & "<text x='16' y='114' font-size='11.5' fill='#4A5768'>" & "Shipped" & "</text><text x='460' y='114' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & FORMAT([Shipped Orders], "#,0") & "</text>"
-			    & "<text x='16' y='134' font-size='11.5' fill='#4A5768'>" & "Average per active day" & "</text><text x='460' y='134' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & SWITCH(TRUE(), [Cal Avg per Active Day] >= 1000000, FORMAT([Cal Avg per Active Day] / 1000000, "0.00") & "M", [Cal Avg per Active Day] >= 10000, FORMAT([Cal Avg per Active Day] / 1000, "0.0") & "k", FORMAT([Cal Avg per Active Day], "#,0")) & "</text>"
+			    & "<rect x='0.5' y='0.5' width='475' height='151' rx='4' fill='#FFFFFF' stroke='#E5E5EA'/><rect width='3' height='152' fill='#FF6A00'/>"
+			    & "<text x='16' y='24' font-size='11' font-weight='700' fill='#636366' letter-spacing='0.4'>" & "LATE ORDERS IN VIEW" & "</text>"
+			    & "<g transform='translate(16 33) scale(0.625)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#000000'><circle cx='24' cy='24' r='18'/></g><g stroke='#FF6A00'><path d='M24 13v11l7 5'/></g></g></g>"
+			    & "<text x='56' y='58' font-size='28' font-weight='700' fill='#000000'>" & SWITCH(TRUE(), Cur >= 1000000, FORMAT(Cur / 1000000, "0.00") & "M", Cur >= 10000, FORMAT(Cur / 1000, "0.0") & "k", FORMAT(Cur, "#,0")) & "</text>"
+			    & "<text x='16' y='77' font-size='11.5' fill='#636366'>" & NoteText & "</text>"
+			    & "<line x1='16' y1='90' x2='460' y2='90' stroke='#E5E5EA'/>"
+			    & "<text x='16' y='114' font-size='11.5' fill='#3A3A3C'>" & "Shipped" & "</text><text x='460' y='114' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & FORMAT([Shipped Orders], "#,0") & "</text>"
+			    & "<text x='16' y='134' font-size='11.5' fill='#3A3A3C'>" & "Average per active day" & "</text><text x='460' y='134' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & SWITCH(TRUE(), [Cal Avg per Active Day] >= 1000000, FORMAT([Cal Avg per Active Day] / 1000000, "0.00") & "M", [Cal Avg per Active Day] >= 10000, FORMAT([Cal Avg per Active Day] / 1000, "0.0") & "k", FORMAT([Cal Avg per Active Day], "#,0")) & "</text>"
 			    & "</svg>"
 			RETURN
 			    "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(Svg, "%", "%25"), "#", "%23")
@@ -267,14 +267,14 @@ table 'Calendar Metrics'
 			    )
 			VAR Svg =
 			    "<svg xmlns='http://www.w3.org/2000/svg' width='476' height='152' viewBox='0 0 476 152' font-family='Segoe UI, sans-serif'>"
-			    & "<rect x='0.5' y='0.5' width='475' height='151' rx='4' fill='#FFFFFF' stroke='#E3E7EF'/><rect width='3' height='152' fill='#C9A227'/>"
-			    & "<text x='16' y='24' font-size='11' font-weight='700' fill='#667284' letter-spacing='0.4'>" & "LATE ORDERS IN VIEW" & "</text>"
-			    & "<g transform='translate(16 33) scale(0.625)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#111F38'><circle cx='24' cy='24' r='18'/></g><g stroke='#C9A227'><path d='M24 13v11l7 5'/></g></g></g>"
-			    & "<text x='56' y='58' font-size='28' font-weight='700' fill='#0A0917'>" & SWITCH(TRUE(), Cur >= 1000000, FORMAT(Cur / 1000000, "0.00") & "M", Cur >= 10000, FORMAT(Cur / 1000, "0.0") & "k", FORMAT(Cur, "#,0")) & "</text>"
-			    & "<text x='16' y='77' font-size='11.5' fill='#667284'>" & NoteText & "</text>"
-			    & "<line x1='16' y1='90' x2='460' y2='90' stroke='#E3E7EF'/>"
-			    & "<text x='16' y='114' font-size='11.5' fill='#4A5768'>" & "Shipped" & "</text><text x='460' y='114' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & FORMAT([Shipped Orders], "#,0") & "</text>"
-			    & "<text x='16' y='134' font-size='11.5' fill='#4A5768'>" & "Average per active day" & "</text><text x='460' y='134' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & SWITCH(TRUE(), [Cal Avg per Active Day] >= 1000000, FORMAT([Cal Avg per Active Day] / 1000000, "0.00") & "M", [Cal Avg per Active Day] >= 10000, FORMAT([Cal Avg per Active Day] / 1000, "0.0") & "k", FORMAT([Cal Avg per Active Day], "#,0")) & "</text>"
+			    & "<rect x='0.5' y='0.5' width='475' height='151' rx='4' fill='#FFFFFF' stroke='#E5E5EA'/><rect width='3' height='152' fill='#FF6A00'/>"
+			    & "<text x='16' y='24' font-size='11' font-weight='700' fill='#636366' letter-spacing='0.4'>" & "LATE ORDERS IN VIEW" & "</text>"
+			    & "<g transform='translate(16 33) scale(0.625)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#000000'><circle cx='24' cy='24' r='18'/></g><g stroke='#FF6A00'><path d='M24 13v11l7 5'/></g></g></g>"
+			    & "<text x='56' y='58' font-size='28' font-weight='700' fill='#000000'>" & SWITCH(TRUE(), Cur >= 1000000, FORMAT(Cur / 1000000, "0.00") & "M", Cur >= 10000, FORMAT(Cur / 1000, "0.0") & "k", FORMAT(Cur, "#,0")) & "</text>"
+			    & "<text x='16' y='77' font-size='11.5' fill='#636366'>" & NoteText & "</text>"
+			    & "<line x1='16' y1='90' x2='460' y2='90' stroke='#E5E5EA'/>"
+			    & "<text x='16' y='114' font-size='11.5' fill='#3A3A3C'>" & "Shipped" & "</text><text x='460' y='114' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & FORMAT([Shipped Orders], "#,0") & "</text>"
+			    & "<text x='16' y='134' font-size='11.5' fill='#3A3A3C'>" & "Average per active day" & "</text><text x='460' y='134' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & SWITCH(TRUE(), [Cal Avg per Active Day] >= 1000000, FORMAT([Cal Avg per Active Day] / 1000000, "0.00") & "M", [Cal Avg per Active Day] >= 10000, FORMAT([Cal Avg per Active Day] / 1000, "0.0") & "k", FORMAT([Cal Avg per Active Day], "#,0")) & "</text>"
 			    & "</svg>"
 			RETURN
 			    "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(Svg, "%", "%25"), "#", "%23"), REMOVEFILTERS('Date'[Cal Month]))
@@ -288,14 +288,14 @@ table 'Calendar Metrics'
 			VAR YearCount = COUNTROWS(FILTER(VALUES('Date'[Cal Year]), [Late Orders] > 0))
 			VAR Svg =
 			    "<svg xmlns='http://www.w3.org/2000/svg' width='476' height='152' viewBox='0 0 476 152' font-family='Segoe UI, sans-serif'>"
-			    & "<rect x='0.5' y='0.5' width='475' height='151' rx='4' fill='#FFFFFF' stroke='#E3E7EF'/><rect width='3' height='152' fill='#C9A227'/>"
-			    & "<text x='16' y='24' font-size='11' font-weight='700' fill='#667284' letter-spacing='0.4'>" & "LATE ORDERS IN VIEW" & "</text>"
-			    & "<g transform='translate(16 33) scale(0.625)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#111F38'><circle cx='24' cy='24' r='18'/></g><g stroke='#C9A227'><path d='M24 13v11l7 5'/></g></g></g>"
-			    & "<text x='56' y='58' font-size='28' font-weight='700' fill='#0A0917'>" & SWITCH(TRUE(), Cur >= 1000000, FORMAT(Cur / 1000000, "0.00") & "M", Cur >= 10000, FORMAT(Cur / 1000, "0.0") & "k", FORMAT(Cur, "#,0")) & "</text>"
-			    & "<text x='16' y='77' font-size='11.5' fill='#667284'>" & "All " & YearCount & " years - nothing earlier to compare with" & "</text>"
-			    & "<line x1='16' y1='90' x2='460' y2='90' stroke='#E3E7EF'/>"
-			    & "<text x='16' y='114' font-size='11.5' fill='#4A5768'>" & "Shipped" & "</text><text x='460' y='114' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & FORMAT([Shipped Orders], "#,0") & "</text>"
-			    & "<text x='16' y='134' font-size='11.5' fill='#4A5768'>" & "Average per active day" & "</text><text x='460' y='134' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & SWITCH(TRUE(), [Cal Avg per Active Day] >= 1000000, FORMAT([Cal Avg per Active Day] / 1000000, "0.00") & "M", [Cal Avg per Active Day] >= 10000, FORMAT([Cal Avg per Active Day] / 1000, "0.0") & "k", FORMAT([Cal Avg per Active Day], "#,0")) & "</text>"
+			    & "<rect x='0.5' y='0.5' width='475' height='151' rx='4' fill='#FFFFFF' stroke='#E5E5EA'/><rect width='3' height='152' fill='#FF6A00'/>"
+			    & "<text x='16' y='24' font-size='11' font-weight='700' fill='#636366' letter-spacing='0.4'>" & "LATE ORDERS IN VIEW" & "</text>"
+			    & "<g transform='translate(16 33) scale(0.625)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#000000'><circle cx='24' cy='24' r='18'/></g><g stroke='#FF6A00'><path d='M24 13v11l7 5'/></g></g></g>"
+			    & "<text x='56' y='58' font-size='28' font-weight='700' fill='#000000'>" & SWITCH(TRUE(), Cur >= 1000000, FORMAT(Cur / 1000000, "0.00") & "M", Cur >= 10000, FORMAT(Cur / 1000, "0.0") & "k", FORMAT(Cur, "#,0")) & "</text>"
+			    & "<text x='16' y='77' font-size='11.5' fill='#636366'>" & "All " & YearCount & " years - nothing earlier to compare with" & "</text>"
+			    & "<line x1='16' y1='90' x2='460' y2='90' stroke='#E5E5EA'/>"
+			    & "<text x='16' y='114' font-size='11.5' fill='#3A3A3C'>" & "Shipped" & "</text><text x='460' y='114' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & FORMAT([Shipped Orders], "#,0") & "</text>"
+			    & "<text x='16' y='134' font-size='11.5' fill='#3A3A3C'>" & "Average per active day" & "</text><text x='460' y='134' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & SWITCH(TRUE(), [Cal Avg per Active Day] >= 1000000, FORMAT([Cal Avg per Active Day] / 1000000, "0.00") & "M", [Cal Avg per Active Day] >= 10000, FORMAT([Cal Avg per Active Day] / 1000, "0.0") & "k", FORMAT([Cal Avg per Active Day], "#,0")) & "</text>"
 			    & "</svg>"
 			RETURN
 			    "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(Svg, "%", "%25"), "#", "%23"), REMOVEFILTERS('Date'[Cal Month], 'Date'[Cal Year]))
@@ -311,15 +311,15 @@ table 'Calendar Metrics'
 			VAR Quiet = DaysAll - [Cal Active Days]
 			VAR Svg =
 			    "<svg xmlns='http://www.w3.org/2000/svg' width='476' height='152' viewBox='0 0 476 152' font-family='Segoe UI, sans-serif'>"
-			    & "<rect x='0.5' y='0.5' width='475' height='151' rx='4' fill='#FFFFFF' stroke='#E3E7EF'/><rect width='3' height='152' fill='#C9A227'/>"
-			    & "<text x='16' y='24' font-size='11' font-weight='700' fill='#667284' letter-spacing='0.4'>" & "WORST DAY" & "</text>"
-			    & "<g transform='translate(16 33) scale(0.625)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#111F38'><circle cx='21' cy='27' r='16'/><path d='M21 18v9l5 4'/></g><g stroke='#C9A227'><path d='M42 5v11M42 21.5v.5'/></g></g></g>"
-			    & "<text x='56' y='58' font-size='28' font-weight='700' fill='#0A0917'>" & SWITCH(TRUE(), Best >= 1000000, FORMAT(Best / 1000000, "0.00") & "M", Best >= 10000, FORMAT(Best / 1000, "0.0") & "k", FORMAT(Best, "#,0")) & "</text>"
-			    & "<text x='16' y='77' font-size='11.5' fill='#667284'>" & FORMAT(BestDate, "ddd d mmmm yyyy") & "</text>"
-			    & "<line x1='16' y1='90' x2='460' y2='90' stroke='#E3E7EF'/>"
-			    & "<text x='16' y='111' font-size='11.5' fill='#4A5768'>" & "Average per active day" & "</text><text x='460' y='111' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & SWITCH(TRUE(), [Cal Avg per Active Day] >= 1000000, FORMAT([Cal Avg per Active Day] / 1000000, "0.00") & "M", [Cal Avg per Active Day] >= 10000, FORMAT([Cal Avg per Active Day] / 1000, "0.0") & "k", FORMAT([Cal Avg per Active Day], "#,0")) & "</text>"
-			    & "<text x='16' y='128' font-size='11.5' fill='#4A5768'>" & "Days with no late orders" & "</text><text x='460' y='128' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & Quiet & " of " & DaysAll & "</text>"
-			    & "<text x='16' y='145' font-size='11.5' fill='#4A5768'>" & "Worst day&apos;s share of the month" & "</text><text x='460' y='145' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & FORMAT(DIVIDE(Best, [Late Orders]), "0.0%") & "</text>"
+			    & "<rect x='0.5' y='0.5' width='475' height='151' rx='4' fill='#FFFFFF' stroke='#E5E5EA'/><rect width='3' height='152' fill='#FF6A00'/>"
+			    & "<text x='16' y='24' font-size='11' font-weight='700' fill='#636366' letter-spacing='0.4'>" & "WORST DAY" & "</text>"
+			    & "<g transform='translate(16 33) scale(0.625)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#000000'><circle cx='21' cy='27' r='16'/><path d='M21 18v9l5 4'/></g><g stroke='#FF6A00'><path d='M42 5v11M42 21.5v.5'/></g></g></g>"
+			    & "<text x='56' y='58' font-size='28' font-weight='700' fill='#000000'>" & SWITCH(TRUE(), Best >= 1000000, FORMAT(Best / 1000000, "0.00") & "M", Best >= 10000, FORMAT(Best / 1000, "0.0") & "k", FORMAT(Best, "#,0")) & "</text>"
+			    & "<text x='16' y='77' font-size='11.5' fill='#636366'>" & FORMAT(BestDate, "ddd d mmmm yyyy") & "</text>"
+			    & "<line x1='16' y1='90' x2='460' y2='90' stroke='#E5E5EA'/>"
+			    & "<text x='16' y='111' font-size='11.5' fill='#3A3A3C'>" & "Average per active day" & "</text><text x='460' y='111' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & SWITCH(TRUE(), [Cal Avg per Active Day] >= 1000000, FORMAT([Cal Avg per Active Day] / 1000000, "0.00") & "M", [Cal Avg per Active Day] >= 10000, FORMAT([Cal Avg per Active Day] / 1000, "0.0") & "k", FORMAT([Cal Avg per Active Day], "#,0")) & "</text>"
+			    & "<text x='16' y='128' font-size='11.5' fill='#3A3A3C'>" & "Days with no late orders" & "</text><text x='460' y='128' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & Quiet & " of " & DaysAll & "</text>"
+			    & "<text x='16' y='145' font-size='11.5' fill='#3A3A3C'>" & "Worst day&apos;s share of the month" & "</text><text x='460' y='145' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & FORMAT(DIVIDE(Best, [Late Orders]), "0.0%") & "</text>"
 			    & "</svg>"
 			RETURN
 			    "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(Svg, "%", "%25"), "#", "%23")
@@ -336,15 +336,15 @@ table 'Calendar Metrics'
 			VAR WorstName = MINX(FILTER(Pool, [@v] = Worst), 'Date'[Cal Month Short])
 			VAR Svg =
 			    "<svg xmlns='http://www.w3.org/2000/svg' width='476' height='152' viewBox='0 0 476 152' font-family='Segoe UI, sans-serif'>"
-			    & "<rect x='0.5' y='0.5' width='475' height='151' rx='4' fill='#FFFFFF' stroke='#E3E7EF'/><rect width='3' height='152' fill='#C9A227'/>"
-			    & "<text x='16' y='24' font-size='11' font-weight='700' fill='#667284' letter-spacing='0.4'>" & "WORST MONTH" & "</text>"
-			    & "<g transform='translate(16 33) scale(0.625)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#111F38'><circle cx='21' cy='27' r='16'/><path d='M21 18v9l5 4'/></g><g stroke='#C9A227'><path d='M42 5v11M42 21.5v.5'/></g></g></g>"
-			    & "<text x='56' y='58' font-size='28' font-weight='700' fill='#0A0917'>" & SWITCH(TRUE(), Best >= 1000000, FORMAT(Best / 1000000, "0.00") & "M", Best >= 10000, FORMAT(Best / 1000, "0.0") & "k", FORMAT(Best, "#,0")) & "</text>"
-			    & "<text x='16' y='77' font-size='11.5' fill='#667284'>" & BestName & " " & SELECTEDVALUE('Date'[Cal Year]) & "</text>"
-			    & "<line x1='16' y1='90' x2='460' y2='90' stroke='#E3E7EF'/>"
-			    & "<text x='16' y='111' font-size='11.5' fill='#4A5768'>" & "Average per month" & "</text><text x='460' y='111' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & SWITCH(TRUE(), DIVIDE([Late Orders], COUNTROWS(Pool)) >= 1000000, FORMAT(DIVIDE([Late Orders], COUNTROWS(Pool)) / 1000000, "0.00") & "M", DIVIDE([Late Orders], COUNTROWS(Pool)) >= 10000, FORMAT(DIVIDE([Late Orders], COUNTROWS(Pool)) / 1000, "0.0") & "k", FORMAT(DIVIDE([Late Orders], COUNTROWS(Pool)), "#,0")) & "</text>"
-			    & "<text x='16' y='128' font-size='11.5' fill='#4A5768'>" & "Smallest month" & "</text><text x='460' y='128' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & WorstName & " &#183; " & SWITCH(TRUE(), Worst >= 1000000, FORMAT(Worst / 1000000, "0.00") & "M", Worst >= 10000, FORMAT(Worst / 1000, "0.0") & "k", FORMAT(Worst, "#,0")) & "</text>"
-			    & "<text x='16' y='145' font-size='11.5' fill='#4A5768'>" & "Worst month&apos;s share of the year" & IF([Cal Year Is Whole], "", " to date") & "</text><text x='460' y='145' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & FORMAT(DIVIDE(Best, [Late Orders]), "0.0%") & "</text>"
+			    & "<rect x='0.5' y='0.5' width='475' height='151' rx='4' fill='#FFFFFF' stroke='#E5E5EA'/><rect width='3' height='152' fill='#FF6A00'/>"
+			    & "<text x='16' y='24' font-size='11' font-weight='700' fill='#636366' letter-spacing='0.4'>" & "WORST MONTH" & "</text>"
+			    & "<g transform='translate(16 33) scale(0.625)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#000000'><circle cx='21' cy='27' r='16'/><path d='M21 18v9l5 4'/></g><g stroke='#FF6A00'><path d='M42 5v11M42 21.5v.5'/></g></g></g>"
+			    & "<text x='56' y='58' font-size='28' font-weight='700' fill='#000000'>" & SWITCH(TRUE(), Best >= 1000000, FORMAT(Best / 1000000, "0.00") & "M", Best >= 10000, FORMAT(Best / 1000, "0.0") & "k", FORMAT(Best, "#,0")) & "</text>"
+			    & "<text x='16' y='77' font-size='11.5' fill='#636366'>" & BestName & " " & SELECTEDVALUE('Date'[Cal Year]) & "</text>"
+			    & "<line x1='16' y1='90' x2='460' y2='90' stroke='#E5E5EA'/>"
+			    & "<text x='16' y='111' font-size='11.5' fill='#3A3A3C'>" & "Average per month" & "</text><text x='460' y='111' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & SWITCH(TRUE(), DIVIDE([Late Orders], COUNTROWS(Pool)) >= 1000000, FORMAT(DIVIDE([Late Orders], COUNTROWS(Pool)) / 1000000, "0.00") & "M", DIVIDE([Late Orders], COUNTROWS(Pool)) >= 10000, FORMAT(DIVIDE([Late Orders], COUNTROWS(Pool)) / 1000, "0.0") & "k", FORMAT(DIVIDE([Late Orders], COUNTROWS(Pool)), "#,0")) & "</text>"
+			    & "<text x='16' y='128' font-size='11.5' fill='#3A3A3C'>" & "Smallest month" & "</text><text x='460' y='128' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & WorstName & " &#183; " & SWITCH(TRUE(), Worst >= 1000000, FORMAT(Worst / 1000000, "0.00") & "M", Worst >= 10000, FORMAT(Worst / 1000, "0.0") & "k", FORMAT(Worst, "#,0")) & "</text>"
+			    & "<text x='16' y='145' font-size='11.5' fill='#3A3A3C'>" & "Worst month&apos;s share of the year" & IF([Cal Year Is Whole], "", " to date") & "</text><text x='460' y='145' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & FORMAT(DIVIDE(Best, [Late Orders]), "0.0%") & "</text>"
 			    & "</svg>"
 			RETURN
 			    "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(Svg, "%", "%25"), "#", "%23"), REMOVEFILTERS('Date'[Cal Month]))
@@ -364,15 +364,15 @@ table 'Calendar Metrics'
 			VAR ShareNote = IF(PartYears > 0, " share, whole years", " share of the total")
 			VAR Svg =
 			    "<svg xmlns='http://www.w3.org/2000/svg' width='476' height='152' viewBox='0 0 476 152' font-family='Segoe UI, sans-serif'>"
-			    & "<rect x='0.5' y='0.5' width='475' height='151' rx='4' fill='#FFFFFF' stroke='#E3E7EF'/><rect width='3' height='152' fill='#C9A227'/>"
-			    & "<text x='16' y='24' font-size='11' font-weight='700' fill='#667284' letter-spacing='0.4'>" & "WORST QUARTER" & "</text>"
-			    & "<g transform='translate(16 33) scale(0.625)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#111F38'><circle cx='21' cy='27' r='16'/><path d='M21 18v9l5 4'/></g><g stroke='#C9A227'><path d='M42 5v11M42 21.5v.5'/></g></g></g>"
-			    & "<text x='56' y='58' font-size='28' font-weight='700' fill='#0A0917'>" & SWITCH(TRUE(), Best >= 1000000, FORMAT(Best / 1000000, "0.00") & "M", Best >= 10000, FORMAT(Best / 1000, "0.0") & "k", FORMAT(Best, "#,0")) & "</text>"
-			    & "<text x='16' y='77' font-size='11.5' fill='#667284'>" & BestName & "</text>"
-			    & "<line x1='16' y1='90' x2='460' y2='90' stroke='#E3E7EF'/>"
-			    & "<text x='16' y='111' font-size='11.5' fill='#4A5768'>" & "Average per quarter" & "</text><text x='460' y='111' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & SWITCH(TRUE(), DIVIDE(AllValue, COUNTROWS(Pool)) >= 1000000, FORMAT(DIVIDE(AllValue, COUNTROWS(Pool)) / 1000000, "0.00") & "M", DIVIDE(AllValue, COUNTROWS(Pool)) >= 10000, FORMAT(DIVIDE(AllValue, COUNTROWS(Pool)) / 1000, "0.0") & "k", FORMAT(DIVIDE(AllValue, COUNTROWS(Pool)), "#,0")) & "</text>"
-			    & "<text x='16' y='128' font-size='11.5' fill='#4A5768'>" & "Q4" & ShareNote & "</text><text x='460' y='128' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & FORMAT(DIVIDE(CALCULATE([Late Orders], 'Date'[Cal Quarter] = "Q4", WholeYears), WholeValue), "0.0%") & "</text>"
-			    & "<text x='16' y='145' font-size='11.5' fill='#4A5768'>" & "Q1" & ShareNote & "</text><text x='460' y='145' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & FORMAT(DIVIDE(CALCULATE([Late Orders], 'Date'[Cal Quarter] = "Q1", WholeYears), WholeValue), "0.0%") & "</text>"
+			    & "<rect x='0.5' y='0.5' width='475' height='151' rx='4' fill='#FFFFFF' stroke='#E5E5EA'/><rect width='3' height='152' fill='#FF6A00'/>"
+			    & "<text x='16' y='24' font-size='11' font-weight='700' fill='#636366' letter-spacing='0.4'>" & "WORST QUARTER" & "</text>"
+			    & "<g transform='translate(16 33) scale(0.625)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#000000'><circle cx='21' cy='27' r='16'/><path d='M21 18v9l5 4'/></g><g stroke='#FF6A00'><path d='M42 5v11M42 21.5v.5'/></g></g></g>"
+			    & "<text x='56' y='58' font-size='28' font-weight='700' fill='#000000'>" & SWITCH(TRUE(), Best >= 1000000, FORMAT(Best / 1000000, "0.00") & "M", Best >= 10000, FORMAT(Best / 1000, "0.0") & "k", FORMAT(Best, "#,0")) & "</text>"
+			    & "<text x='16' y='77' font-size='11.5' fill='#636366'>" & BestName & "</text>"
+			    & "<line x1='16' y1='90' x2='460' y2='90' stroke='#E5E5EA'/>"
+			    & "<text x='16' y='111' font-size='11.5' fill='#3A3A3C'>" & "Average per quarter" & "</text><text x='460' y='111' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & SWITCH(TRUE(), DIVIDE(AllValue, COUNTROWS(Pool)) >= 1000000, FORMAT(DIVIDE(AllValue, COUNTROWS(Pool)) / 1000000, "0.00") & "M", DIVIDE(AllValue, COUNTROWS(Pool)) >= 10000, FORMAT(DIVIDE(AllValue, COUNTROWS(Pool)) / 1000, "0.0") & "k", FORMAT(DIVIDE(AllValue, COUNTROWS(Pool)), "#,0")) & "</text>"
+			    & "<text x='16' y='128' font-size='11.5' fill='#3A3A3C'>" & "Q4" & ShareNote & "</text><text x='460' y='128' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & FORMAT(DIVIDE(CALCULATE([Late Orders], 'Date'[Cal Quarter] = "Q4", WholeYears), WholeValue), "0.0%") & "</text>"
+			    & "<text x='16' y='145' font-size='11.5' fill='#3A3A3C'>" & "Q1" & ShareNote & "</text><text x='460' y='145' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & FORMAT(DIVIDE(CALCULATE([Late Orders], 'Date'[Cal Quarter] = "Q1", WholeYears), WholeValue), "0.0%") & "</text>"
 			    & "</svg>"
 			RETURN
 			    "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(Svg, "%", "%25"), "#", "%23"), REMOVEFILTERS('Date'[Cal Month], 'Date'[Cal Year]))
@@ -397,15 +397,15 @@ table 'Calendar Metrics'
 			VAR ChangeSecond = DIVIDE(ValueSecond - ValueFirst, ValueFirst)
 			VAR Svg =
 			    "<svg xmlns='http://www.w3.org/2000/svg' width='476' height='152' viewBox='0 0 476 152' font-family='Segoe UI, sans-serif'>"
-			    & "<rect x='0.5' y='0.5' width='475' height='151' rx='4' fill='#FFFFFF' stroke='#E3E7EF'/><rect width='3' height='152' fill='#C9A227'/>"
-			    & "<text x='16' y='24' font-size='11' font-weight='700' fill='#667284' letter-spacing='0.4'>" & "WORST YEAR" & "</text>"
-			    & "<g transform='translate(16 33) scale(0.625)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#111F38'><circle cx='21' cy='27' r='16'/><path d='M21 18v9l5 4'/></g><g stroke='#C9A227'><path d='M42 5v11M42 21.5v.5'/></g></g></g>"
-			    & "<text x='56' y='58' font-size='28' font-weight='700' fill='#0A0917'>" & SWITCH(TRUE(), Best >= 1000000, FORMAT(Best / 1000000, "0.00") & "M", Best >= 10000, FORMAT(Best / 1000, "0.0") & "k", FORMAT(Best, "#,0")) & "</text>"
-			    & "<text x='16' y='77' font-size='11.5' fill='#667284'>" & FORMAT(BestYear, "0") & "</text>"
-			    & "<line x1='16' y1='90' x2='460' y2='90' stroke='#E3E7EF'/>"
-			    & "<text x='16' y='111' font-size='11.5' fill='#4A5768'>" & IF(PartYears > 0, "Average per whole year", "Average per year") & "</text><text x='460' y='111' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & SWITCH(TRUE(), AVERAGEX(Pool, [@v]) >= 1000000, FORMAT(AVERAGEX(Pool, [@v]) / 1000000, "0.00") & "M", AVERAGEX(Pool, [@v]) >= 10000, FORMAT(AVERAGEX(Pool, [@v]) / 1000, "0.0") & "k", FORMAT(AVERAGEX(Pool, [@v]), "#,0")) & "</text>"
-			    & "<text x='16' y='128' font-size='11.5' fill='#4A5768'>" & YearLast & " on " & (YearLast - 1) & "</text><text x='460' y='128' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & "<tspan font-weight='700' fill='" & IF(ChangeLast >= 0, "#B3261E", "#1E7A4C") & "'>" & IF(ChangeLast >= 0, "&#9650; ", "&#9660; ") & FORMAT(ABS(ChangeLast), "0.0%") & "</tspan>" & "</text>"
-			    & "<text x='16' y='145' font-size='11.5' fill='#4A5768'>" & (YearFirst + 1) & " on " & YearFirst & "</text><text x='460' y='145' font-size='11.5' font-weight='600' text-anchor='end' fill='#0A0917'>" & "<tspan font-weight='700' fill='" & IF(ChangeSecond >= 0, "#B3261E", "#1E7A4C") & "'>" & IF(ChangeSecond >= 0, "&#9650; ", "&#9660; ") & FORMAT(ABS(ChangeSecond), "0.0%") & "</tspan>" & "</text>"
+			    & "<rect x='0.5' y='0.5' width='475' height='151' rx='4' fill='#FFFFFF' stroke='#E5E5EA'/><rect width='3' height='152' fill='#FF6A00'/>"
+			    & "<text x='16' y='24' font-size='11' font-weight='700' fill='#636366' letter-spacing='0.4'>" & "WORST YEAR" & "</text>"
+			    & "<g transform='translate(16 33) scale(0.625)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#000000'><circle cx='21' cy='27' r='16'/><path d='M21 18v9l5 4'/></g><g stroke='#FF6A00'><path d='M42 5v11M42 21.5v.5'/></g></g></g>"
+			    & "<text x='56' y='58' font-size='28' font-weight='700' fill='#000000'>" & SWITCH(TRUE(), Best >= 1000000, FORMAT(Best / 1000000, "0.00") & "M", Best >= 10000, FORMAT(Best / 1000, "0.0") & "k", FORMAT(Best, "#,0")) & "</text>"
+			    & "<text x='16' y='77' font-size='11.5' fill='#636366'>" & FORMAT(BestYear, "0") & "</text>"
+			    & "<line x1='16' y1='90' x2='460' y2='90' stroke='#E5E5EA'/>"
+			    & "<text x='16' y='111' font-size='11.5' fill='#3A3A3C'>" & IF(PartYears > 0, "Average per whole year", "Average per year") & "</text><text x='460' y='111' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & SWITCH(TRUE(), AVERAGEX(Pool, [@v]) >= 1000000, FORMAT(AVERAGEX(Pool, [@v]) / 1000000, "0.00") & "M", AVERAGEX(Pool, [@v]) >= 10000, FORMAT(AVERAGEX(Pool, [@v]) / 1000, "0.0") & "k", FORMAT(AVERAGEX(Pool, [@v]), "#,0")) & "</text>"
+			    & "<text x='16' y='128' font-size='11.5' fill='#3A3A3C'>" & YearLast & " on " & (YearLast - 1) & "</text><text x='460' y='128' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & "<tspan font-weight='700' fill='" & IF(ChangeLast >= 0, "#B3261E", "#1E7A4C") & "'>" & IF(ChangeLast >= 0, "&#9650; ", "&#9660; ") & FORMAT(ABS(ChangeLast), "0.0%") & "</tspan>" & "</text>"
+			    & "<text x='16' y='145' font-size='11.5' fill='#3A3A3C'>" & (YearFirst + 1) & " on " & YearFirst & "</text><text x='460' y='145' font-size='11.5' font-weight='600' text-anchor='end' fill='#000000'>" & "<tspan font-weight='700' fill='" & IF(ChangeSecond >= 0, "#B3261E", "#1E7A4C") & "'>" & IF(ChangeSecond >= 0, "&#9650; ", "&#9660; ") & FORMAT(ABS(ChangeSecond), "0.0%") & "</tspan>" & "</text>"
 			    & "</svg>"
 			RETURN
 			    "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(Svg, "%", "%25"), "#", "%23"), REMOVEFILTERS('Date'[Cal Month], 'Date'[Cal Year]))
@@ -525,9 +525,9 @@ table 'Calendar Metrics'
 	measure 'Cal Legend' =
 			VAR Svg =
 			    "<svg xmlns='http://www.w3.org/2000/svg' width='640' height='20' viewBox='0 0 640 20' font-family='Segoe UI, sans-serif'>"
-			        & "<text x='0' y='14' font-size='11' fill='#667284'>Lower</text><rect x='46' y='5' width='26' height='10' rx='1' fill='#E6E9F1'/><rect x='78' y='5' width='26' height='10' rx='1' fill='#BCC1D2'/><rect x='110' y='5' width='26' height='10' rx='1' fill='#7C8598'/><rect x='142' y='5' width='26' height='10' rx='1' fill='#3E4A66'/><rect x='174' y='5' width='26' height='10' rx='1' fill='#111F38'/>"
-			        & "<text x='208' y='14' font-size='11' fill='#667284'>Higher</text>"
-			        & "<text x='262' y='14' font-size='11' fill='#667284'>Shade = fifths of the cells shown &#183; &#8211; no late orders</text>"
+			        & "<text x='0' y='14' font-size='11' fill='#636366'>Lower</text><rect x='46' y='5' width='26' height='10' rx='1' fill='#E5E5EA'/><rect x='78' y='5' width='26' height='10' rx='1' fill='#C7C7CC'/><rect x='110' y='5' width='26' height='10' rx='1' fill='#636366'/><rect x='142' y='5' width='26' height='10' rx='1' fill='#3A3A3C'/><rect x='174' y='5' width='26' height='10' rx='1' fill='#000000'/>"
+			        & "<text x='208' y='14' font-size='11' fill='#636366'>Higher</text>"
+			        & "<text x='262' y='14' font-size='11' fill='#636366'>Shade = fifths of the cells shown &#183; &#8211; no late orders</text>"
 			        & "</svg>"
 			RETURN
 			    "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(Svg, "%", "%25"), "#", "%23")

@@ -110,7 +110,7 @@
                     "value": "Net sales and margin by category and product, on shipped orders. One line in five loses money - and the share barely moves with discount, department or anything else the report can slice it by.",
                     "textStyle": {
                       "fontSize": "10pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]

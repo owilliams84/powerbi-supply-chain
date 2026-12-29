@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "Paying more buys a different promise, not a faster parcel",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -158,7 +158,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "4pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -169,7 +169,7 @@
                     "value": "The days taken by Second Class and Standard Class orders are indistinguishable: about a fifth each at 2, 3, 4, 5 and 6 days. First Class is always 2. Same Day is 0 or 1, half each.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -180,7 +180,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "4pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -191,7 +191,7 @@
                     "value": "So the late rate is set entirely by the promise. Promise four days and 40% are late; promise two and 80% are; promise one and every order is.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -202,7 +202,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "4pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -213,7 +213,7 @@
                     "value": "In a real network the fix is the promise table, and it costs nothing to change.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]

@@ -110,7 +110,7 @@
                     "value": "Orders by destination market, region and country, with the Spanish country names in the source translated. Before comparing the markets, look at the first chart: in most months every order goes to one of them.",
                     "textStyle": {
                       "fontSize": "10pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]

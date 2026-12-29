@@ -40,18 +40,19 @@ CANVAS_W, CANVAS_H = 1440, 900
 # --------------------------------------------------------------------------------------------
 # Palette: milestonebi.com's own tokens.
 # --------------------------------------------------------------------------------------------
-PAPER = "#F4F6FA"
+PAPER = "#F5F5F7"
 CARD = "#FFFFFF"
-RULE = "#E3E7EF"
-INK = "#0A0917"
-BODY = "#4A5768"
-MUTED = "#667284"
-GOLD = "#C9A227"
-GOLD_TEXT = "#8A6D14"
-NAVY = "#111F38"
-SLATE = "#7C8598"
-LIGHT = "#BCC1D2"
-STEEL = "#3D5A80"
+RULE = "#E5E5EA"
+INK = "#000000"
+BODY = "#3A3A3C"
+MUTED = "#636366"
+ACCENT = "#FF6A00"
+ACCENT_TEXT = "#C2410C"
+INK_FILL = "#000000"
+SLATE = "#8E8E93"
+LIGHT = "#C7C7CC"
+WORDMARK = "#999AA1"   # the "BI" in the wordmark; the logo's dot is the only gold left
+RUST = "#C2410C"
 GOOD = "#1E7A4C"
 BAD = "#B3261E"
 
@@ -362,7 +363,7 @@ def kpi_card(name: str, x: int, y: int, w: int, h: int, z: int, measures: list[d
                 "horizontalAlignment": lit("Left"),
             }, "selector": {"id": "default"}}],
             "accentBar": [{"properties": {
-                "show": lit(True), "color": colour(GOLD), "width": lit(3),
+                "show": lit(True), "color": colour(ACCENT), "width": lit(3),
             }, "selector": {"id": "default"}}],
         },
         filters=filters,
@@ -469,13 +470,13 @@ def masthead(slug: str, title: str, standfirst: str, ref: str) -> list[dict]:
         textbox(f"vBand{slug}", 0, 0, CANVAS_W, 60, 50, [
             [{"text": "", "size": 6, "color": INK}],
         ], background=INK),
-        image(f"vMark{slug}", 24, 12, 44, 38, 60, MARK_NAME),
-        textbox(f"vWordmark{slug}", 76, 15, 260, 32, 70, [
+        image(f"vMark{slug}", 24, 15, 60, 30, 60, MARK_NAME),
+        textbox(f"vWordmark{slug}", 84, 15, 260, 32, 70, [
             [{"text": "Milestone ", "size": 15, "color": CARD, "bold": True},
-             {"text": "BI", "size": 15, "color": GOLD, "bold": True}],
+             {"text": "BI", "size": 15, "color": WORDMARK, "bold": True}],
         ]),
         textbox(f"vRef{slug}", 1016, 22, 400, 22, 80, [
-            [{"text": ref, "size": 8, "color": GOLD, "bold": True, "family": "Consolas",
+            [{"text": ref, "size": 8, "color": ACCENT, "bold": True, "family": "Consolas",
               "spacing": "2px", "align": "right"}],
         ]),
         textbox(f"vTitle{slug}", 24, 74, 1000, 40, 90, [
@@ -502,10 +503,10 @@ def page(name: str, display: str) -> dict:
     }
 
 
-MODE_COLOURS = {"Same Day": SLATE, "First Class": GOLD, "Second Class": NAVY,
+MODE_COLOURS = {"Same Day": SLATE, "First Class": ACCENT, "Second Class": INK_FILL,
                 "Standard Class": LIGHT}
-MARKET_COLOURS = {"LATAM": NAVY, "Europe": GOLD, "Pacific Asia": SLATE, "USCA": LIGHT,
-                  "Africa": STEEL}
+MARKET_COLOURS = {"LATAM": INK_FILL, "Europe": ACCENT, "Pacific Asia": SLATE, "USCA": LIGHT,
+                  "Africa": RUST}
 
 SL_Y, SL_H = 74, 84
 SL1_X, SL2_X, SL_W = 1076, 1246, 170
@@ -554,7 +555,7 @@ def page_overview() -> tuple[dict, list[dict]]:
         MONTH, [m("Net Sales")],
         "Net sales by month",
         "Level for 33 months, then a new generator from October 2017 - page 5 shows the join",
-        sort=MONTH_SORT, colours=series_colour({"Metrics.Net Sales": NAVY}),
+        sort=MONTH_SORT, colours=series_colour({"Metrics.Net Sales": INK_FILL}),
     ))
 
     v.append(table_visual(
@@ -578,7 +579,7 @@ def page_overview() -> tuple[dict, list[dict]]:
         "Net sales by department",
         "Fan shop and apparel are two thirds of the book",
         tooltips=[m("Margin %", "Margin"), m("Orders")],
-        sort=sort_by(m("Net Sales")), colours=series_colour({"Metrics.Net Sales": NAVY}),
+        sort=sort_by(m("Net Sales")), colours=series_colour({"Metrics.Net Sales": INK_FILL}),
         labels=data_labels(units="1000000"),
     ))
 
@@ -654,7 +655,7 @@ def page_delivery() -> tuple[dict, list[dict]]:
         MONTH, [m("Late Rate %", "Late")],
         "Late rate by month",
         "Flat at 57% for three years - it never responds to anything",
-        sort=MONTH_SORT, colours=series_colour({"Metrics.Late Rate %": GOLD}),
+        sort=MONTH_SORT, colours=series_colour({"Metrics.Late Rate %": ACCENT}),
     )
     # Pinned to 0-100%. Left to auto-scale, the axis ran 56% to 60% and a flat line read as a
     # volatile one - the opposite of what the caption says.
@@ -670,7 +671,7 @@ def page_delivery() -> tuple[dict, list[dict]]:
         "Two ways to count late",
         "Letting cancellations in moves no rate by 0.1 points",
         sort=MODE_SORT,
-        colours=series_colour({"Metrics.Late Rate %": NAVY,
+        colours=series_colour({"Metrics.Late Rate %": INK_FILL,
                                "Metrics.Late Rate % (by days, all orders)": LIGHT}),
         show_legend=True,
     ))
@@ -715,7 +716,7 @@ def page_products() -> tuple[dict, list[dict]]:
         "Net sales by category, top 15",
         "Five categories make up most of the book",
         tooltips=[m("Margin %", "Margin"), m("Units")],
-        sort=sort_by(m("Net Sales")), colours=series_colour({"Metrics.Net Sales": NAVY}),
+        sort=sort_by(m("Net Sales")), colours=series_colour({"Metrics.Net Sales": INK_FILL}),
         labels=data_labels(units="1000000"),
         filters=[topn_filter("fTopCat", "Product", "Category", 15, m("Net Sales"), "p")],
     ))
@@ -857,7 +858,7 @@ def page_quality() -> tuple[dict, list[dict]]:
         MONTH, [m("Lines per Order")],
         "Lines per order, by month",
         "Three for 33 months, then exactly one",
-        sort=MONTH_SORT, colours=series_colour({"Metrics.Lines per Order": NAVY}),
+        sort=MONTH_SORT, colours=series_colour({"Metrics.Lines per Order": INK_FILL}),
     ))
 
     v.append(chart(
@@ -920,7 +921,7 @@ def theme() -> dict:
     return {
         # Desktop caches themes by name, and the name must match the filename exactly.
         "name": THEME_NAME,
-        "dataColors": [NAVY, GOLD, SLATE, LIGHT, STEEL, GOOD, BAD, GOLD_TEXT, MUTED],
+        "dataColors": [INK_FILL, ACCENT, SLATE, LIGHT, BODY, GOOD, BAD, ACCENT_TEXT, MUTED],
         "background": PAPER,
         "foreground": BODY,
         "tableAccent": INK,
@@ -1056,7 +1057,7 @@ QUESTIONS = {
 }
 
 THEME = rh.Theme(text=INK, muted=MUTED, rule=RULE, card=CARD, primary=INK, on_primary=CARD,
-                 soft="#E6E9F1", good=GOOD, neutral=MUTED, bad=BAD)
+                 soft="#E5E5EA", good=GOOD, neutral=MUTED, bad=BAD)
 
 HELP = rh.ReportInfo(
     purpose="Three years of a retailer's orders: what sold, what it earned, and whether it arrived "
@@ -1097,8 +1098,8 @@ HELP = rh.ReportInfo(
         "Data quality has no slicer. The Calendar has its own Month and Year dropdowns.",
     ],
     colour_notes=[
-        "Where a chart colours shipping modes or markets, each has a fixed colour. First Class is gold.",
-        "Net sales is navy. The late-rate line is gold.",
+        "Where a chart colours shipping modes or markets, each has a fixed colour. First Class is orange.",
+        "Net sales is black. The late-rate line is orange.",
         "Calendar shade: darker means more late orders, in fifths of the cells shown.",
         "On the calendar cards a rise in late orders is red and a fall green, because more is "
         "worse. Weekend bars are slate.",

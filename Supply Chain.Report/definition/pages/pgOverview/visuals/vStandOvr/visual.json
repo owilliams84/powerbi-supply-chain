@@ -110,7 +110,7 @@
                     "value": "65,752 orders from a sports and outdoor retailer shipping to 164 countries. Sales are net of discount on orders that shipped - the source's 'Sales' column is neither. Delivery is counted in orders, not lines. Every figure follows the year slicer.",
                     "textStyle": {
                       "fontSize": "10pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]

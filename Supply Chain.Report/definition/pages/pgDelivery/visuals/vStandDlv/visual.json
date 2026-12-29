@@ -110,7 +110,7 @@
                     "value": "Every shipping mode promises a lead time; the file records the days each order took. Cancelled and suspected-fraud orders are left out - they carry shipping days anyway, and 1,650 of them would count as late if they were let in.",
                     "textStyle": {
                       "fontSize": "10pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]

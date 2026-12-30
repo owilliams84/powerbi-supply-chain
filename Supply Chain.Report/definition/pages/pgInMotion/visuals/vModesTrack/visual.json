@@ -1,0 +1,215 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "vModesTrack",
+  "position": {
+    "x": 780,
+    "y": 656,
+    "z": 320,
+    "width": 636,
+    "height": 196,
+    "tabOrder": 320
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Track Metrics"
+                    }
+                  },
+                  "Property": "Track Modes HTML"
+                }
+              },
+              "queryRef": "Track Metrics.Track Modes HTML",
+              "nativeQueryRef": "Track Modes HTML"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "stylesheet": [
+        {
+          "properties": {
+            "stylesheet": {
+              "expr": {
+                "Literal": {
+                  "Value": "'* { box-sizing: border-box; } #htmlContent { font-family: \"Segoe UI\", sans-serif; color: #3A3A3C; } h1, h2, p { margin: 0; } h1 { font-size: 28px; line-height: 1.25; font-weight: 600; color: #000000; } .sub { margin-top: 4px; font-size: 15px; line-height: 1.4; } .panel { position: relative; padding: 12px 18px; } h2 { font-size: 17px; line-height: 1.35; font-weight: 600; color: #000000; } .note { margin: 1px 0 8px; font-size: 13px; line-height: 1.4; color: #636366; } .axis { position: absolute; left: 0; right: 0; top: 62px; font-size: 13px; line-height: 18px; color: #636366; } .axis span { position: absolute; width: 100px; text-align: center; } .lanes { position: absolute; left: 0; right: 0; top: 86px; } .lane { position: relative; height: 96px; border-top: 1px solid #E5E5EA; isolation: isolate; } .lane::after { content: \"\"; position: absolute; top: 0; bottom: 0; background: #B3261E; mix-blend-mode: lighten; pointer-events: none; } .zone { position: absolute; top: 0; bottom: 0; background: #FBF0EF; border-left: 3px solid #FF6A00; } .who { position: absolute; left: 18px; top: 16px; font-size: 13px; line-height: 1.4; color: #636366; } .who b { display: block; font-size: 17px; line-height: 24px; font-weight: 600; color: #000000; } .day { position: absolute; top: 7px; width: 100px; display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, 14px); gap: 3px 4px; justify-content: center; } .day i { display: block; width: 14px; height: 14px; border-radius: 50%; background: #000000; animation-timing-function: linear; animation-fill-mode: backwards; } .rate { position: absolute; left: 1222px; top: 20px; font-size: 13px; line-height: 18px; color: #636366; } .rate b { display: block; font-size: 28px; line-height: 32px; font-weight: 600; color: #B3261E; } table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; } th, td { height: 30px; padding: 0 8px; border-top: 1px solid #E5E5EA; text-align: right; font-size: 14px; font-weight: 400; } th:first-child { text-align: left; } thead th { height: 26px; border-top: 0; font-size: 12px; color: #636366; } .bars th, .bars td { height: 23px; padding: 0; border-top: 0; } .bars td { font-weight: 600; color: #000000; } .bars i { display: block; height: 14px; background: #C7C7CC; } .bars .now { background: #B3261E; } .d0 { left: 240px; } .d0 i { animation-name: go0; animation-duration: 0.16s; } @keyframes go0 { from { transform: translateX(-64px); } } .d1 { left: 378px; } .d1 i { animation-name: go1; animation-duration: 0.51s; } @keyframes go1 { from { transform: translateX(-202px); } } .d2 { left: 516px; } .d2 i { animation-name: go2; animation-duration: 0.85s; } @keyframes go2 { from { transform: translateX(-340px); } } .d3 { left: 654px; } .d3 i { animation-name: go3; animation-duration: 1.20s; } @keyframes go3 { from { transform: translateX(-478px); } } .d4 { left: 792px; } .d4 i { animation-name: go4; animation-duration: 1.54s; } @keyframes go4 { from { transform: translateX(-616px); } } .d5 { left: 930px; } .d5 i { animation-name: go5; animation-duration: 1.89s; } @keyframes go5 { from { transform: translateX(-754px); } } .d6 { left: 1068px; } .d6 i { animation-name: go6; animation-duration: 2.23s; } @keyframes go6 { from { transform: translateX(-892px); } } .p0 .zone { left: 359px; width: 828px; } .p0::after { left: 362px; width: 825px; } .p1 .zone { left: 497px; width: 690px; } .p1::after { left: 500px; width: 687px; } .p2 .zone { left: 635px; width: 552px; } .p2::after { left: 638px; width: 549px; } .p3 .zone { left: 773px; width: 414px; } .p3::after { left: 776px; width: 411px; } .p4 .zone { left: 911px; width: 276px; } .p4::after { left: 914px; width: 273px; } .p5 .zone { left: 1049px; width: 138px; } .p5::after { left: 1052px; width: 135px; } .p6 .zone { left: 1187px; width: 0px; } .p6::after { left: 1190px; width: -3px; } .day i:nth-child(1) { animation-delay: 0.55s; } .day i:nth-child(2) { animation-delay: 0.79s; } .day i:nth-child(3) { animation-delay: 1.04s; } .day i:nth-child(4) { animation-delay: 0.41s; } .day i:nth-child(5) { animation-delay: 0.65s; } .day i:nth-child(6) { animation-delay: 0.90s; } .day i:nth-child(7) { animation-delay: 1.14s; } .day i:nth-child(8) { animation-delay: 0.51s; } .day i:nth-child(9) { animation-delay: 0.76s; } .day i:nth-child(10) { animation-delay: 1.00s; } .day i:nth-child(11) { animation-delay: 0.37s; } .day i:nth-child(12) { animation-delay: 0.61s; } .day i:nth-child(13) { animation-delay: 0.86s; } .day i:nth-child(14) { animation-delay: 1.10s; } .day i:nth-child(15) { animation-delay: 0.47s; } .day i:nth-child(16) { animation-delay: 0.72s; } .day i:nth-child(17) { animation-delay: 0.97s; } .day i:nth-child(18) { animation-delay: 0.33s; } .day i:nth-child(19) { animation-delay: 0.58s; } .day i:nth-child(20) { animation-delay: 0.82s; } .day i:nth-child(21) { animation-delay: 1.07s; } .day i:nth-child(22) { animation-delay: 0.44s; } .day i:nth-child(23) { animation-delay: 0.69s; } .day i:nth-child(24) { animation-delay: 0.93s; } .day i:nth-child(25) { animation-delay: 0.30s; } @media (prefers-reduced-motion: reduce) { .day i { animation: none !important; } }'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "contentFormatting": [
+        {
+          "properties": {
+            "noDataMessage": {
+              "expr": {
+                "Literal": {
+                  "Value": "'No shipped orders for this selection.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E5EA'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "4L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Days promised, average days taken and late orders for each shipping mode'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

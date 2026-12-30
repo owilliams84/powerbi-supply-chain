@@ -85,12 +85,35 @@ powershell -File etl/calendar_verify.ps1 -QueriesFile calendar_queries.json > ca
 python etl/calendar_check.py --compare calendar_dump.txt
 ```
 
+### Page 07: delivery in motion
+
+Page 02's finding, shown as movement. Each shipping mode is a lane along a line of days, and 25
+dots stand for its orders. They all travel at the same speed, so the time a dot takes is the days
+its order took, and it turns red as it crosses the promise. Second Class and Standard Class cover
+exactly the same days; only the line moves.
+
+- **Drawn by [HTML Content Secure](https://html-content.com/)**, a free AppSource visual certified
+  by Microsoft. It runs no scripts and loads nothing from outside. The movement is CSS. Desktop
+  downloads the visual when the report opens, so the first open needs an internet connection.
+- **The measures only count.** They write how many dots finish on each day; the geometry and the
+  movement are in the visual's Stylesheet setting (`etl/track_templates.py`).
+- **The finished chart is the default.** The animation only says where a dot starts, so a computer
+  set to reduce motion shows the end state straight away.
+- **The dots are quantiles**, rounded so each lane always has 25. The rates beside them are exact.
+- **What it gives up.** Its table does not sort or export, and an exported page may catch the dots
+  before they arrive. Page 02 has the same figures in native visuals.
+
+`etl/track_preview.py` counts every figure in pandas, draws the page without Power BI and writes
+`etl/checks/verify_track.dax`: 25 checks that the model returns exactly that HTML, for all years
+and for each one.
+
 ## Build
 
 ```
 python etl/build_star_schema.py --source <folder holding DataCoSupplyChainDataset.csv>
 python etl/build_model.py            # TMDL - partitions read data/ from this repo on GitHub
 python etl/build_report.py           # PBIR
+python etl/track_preview.py          # page 07: check its HTML, write its DAX checks
 powershell -File etl/check_tmdl.ps1  # parse the TMDL with Desktop's own serializer
 ```
 
@@ -118,10 +141,10 @@ metadata with `INFO.VIEW.MEASURES()` at refresh, so the page lists every measure
 description stored on it, its formula line by line, the measures it is built from and everything
 that calls it. Pick a measure and it says what else moves if that measure changes.
 
-- 83 measures, all with a written description (37 had none before this page). The
+- 88 measures, all with a written description (37 had none before this page). The
   build fails on a measure without one.
-- 105 calls from one measure to another, found in DAX by searching each formula for the other
-  names. The same parse written independently in Python finds the same 105.
+- 117 calls from one measure to another, found in DAX by searching each formula for the other
+  names. The same parse written independently in Python finds the same 117.
 - The formula is split into one row per line (`PATHITEM` over the line breaks) because a formula
   in a single cell cannot scroll.
 

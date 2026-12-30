@@ -26,6 +26,7 @@ import milestone_icons
 import milestone_calendar
 import milestone_pbir
 import report_help as rh
+import track_page
 from calendar_config import CALENDAR
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1047,6 +1048,9 @@ HOW_TO = {
         "Shade ranks each cell against the others shown. The grid does not respond "
         "to hover or click.",
     ],
+    "pgInMotion": [
+        "Pick a year, top right, and the dots set off again.",
+    ],
 }
 
 QUESTIONS = {
@@ -1056,6 +1060,7 @@ QUESTIONS = {
     "pgMarkets": ("Where did the orders go, and when?", "Commercial and regional leads"),
     "pgQuality": ("What does the source get wrong, and what was done?", "Analysts reviewing the model"),
     "pgCalendar": ("On which days, months and years were orders late?", "Logistics planners"),
+    "pgInMotion": ("Is late delivery the network's fault, or the promise's?", "Anyone new to the report"),
 }
 
 THEME = rh.Theme(text=INK, muted=MUTED, rule=RULE, card=CARD, primary=INK, on_primary=CARD,
@@ -1088,12 +1093,12 @@ HELP = rh.ReportInfo(
     coverage_measure="About Data Coverage",
     getting_around=[
         "Use the page tabs, or the Open page buttons on About.",
-        "Pages are numbered at the top right. 07 Definitions explains every measure.",
+        "Pages are numbered at the top right. 08 Definitions explains every measure.",
         "In Power BI Desktop, Ctrl+click a button. In the Service, click it.",
         "Hover a bar, line point or table cell for its values.",
     ],
     filtering=[
-        "Overview, Delivery, Products and Markets each have their own Year slicer. A year picked "
+        "Overview, Delivery, Products, Markets and Delivery in motion each have their own Year slicer. A year picked "
         "on one page does not carry to the next.",
         "With no year picked, a page covers January 2015 to January 2018.",
         "Click a bar or table row to highlight or filter the rest of the page; click it again to clear.",
@@ -1119,7 +1124,8 @@ def help_pages(built: list[tuple[dict, list[dict]]]) -> list[tuple[dict, list[di
         pages.append(rh.PageInfo(
             name=key, title=pg["displayName"], ref=f"{len(pages) + 1:02d}", question=question,
             audience=audience, how_to=HOW_TO[key],
-            visuals=CALENDAR_VISUALS if key == "pgCalendar" else visual_titles(visuals)))
+            visuals=CALENDAR_VISUALS if key == "pgCalendar"
+            else track_page.VISUALS if key == track_page.PAGE_NAME else visual_titles(visuals)))
     measures = rh.measure_docs(ROOT / f"{NAME}.SemanticModel" / "definition" / "tables" / "Metrics.tmdl")
     about = rh.about_page(milestone_pbir, THEME, help_masthead, "pgAbout", "pgGuide", HELP, pages, F,
                           definitions_page="pgDefinitions")
@@ -1138,7 +1144,8 @@ def main() -> None:
     if PAGES.exists():
         rmtree_retry(PAGES)
 
-    builders = [page_overview, page_delivery, page_products, page_markets, page_quality, page_calendar, page_definitions]
+    builders = [page_overview, page_delivery, page_products, page_markets, page_quality, page_calendar,
+                lambda: track_page.build(masthead, slicer), page_definitions]
     built = [build() for build in builders]
     order: list[str] = []
     total_visuals = 0
@@ -1206,6 +1213,8 @@ def main() -> None:
             "section": [{"properties": {"verticalAlignment": lit("Top")}}],
             "outspacePane": [{"properties": {"expanded": lit(False)}}],
         },
+        # The AppSource visual page 07 uses. Desktop and the Service download it when the report opens.
+        "publicCustomVisuals": [track_page.HTML_VISUAL],
         "resourcePackages": [
             {"name": "RegisteredResources", "type": "RegisteredResources",
              "items": [{"name": THEME_NAME, "path": THEME_NAME, "type": "CustomTheme"},

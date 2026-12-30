@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "vCard04About",
   "position": {
-    "x": 24,
-    "y": 374,
+    "x": 1083,
+    "y": 196,
     "z": 103,
-    "width": 450,
+    "width": 332,
     "height": 162,
     "tabOrder": 103
   },

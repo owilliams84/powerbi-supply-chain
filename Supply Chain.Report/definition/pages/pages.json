@@ -9,6 +9,7 @@
     "pgMarkets",
     "pgQuality",
     "pgCalendar",
+    "pgInMotion",
     "pgDefinitions"
   ],
   "activePageName": "pgAbout"

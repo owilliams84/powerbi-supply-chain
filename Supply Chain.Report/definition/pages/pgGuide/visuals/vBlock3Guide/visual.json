@@ -174,7 +174,7 @@
                     }
                   },
                   {
-                    "value": "Where a chart colours shipping modes or markets, each has a fixed colour. First Class is orange.",
+                    "value": "Where a chart colours shipping modes or markets, each has a fixed colour. First Class is orange. On Markets, deeper orange is a bigger share.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"

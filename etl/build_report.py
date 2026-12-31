@@ -22,7 +22,10 @@ from pathlib import Path
 import milestone_dictionary
 from dictionary_config import DICTIONARY
 
+import html_panels
+import milestone_html
 import milestone_icons
+import milestone_kpi
 import milestone_calendar
 import milestone_pbir
 import report_help as rh
@@ -506,8 +509,6 @@ def page(name: str, display: str) -> dict:
 
 MODE_COLOURS = {"Same Day": SLATE, "First Class": ACCENT, "Second Class": INK_FILL,
                 "Standard Class": LIGHT}
-MARKET_COLOURS = {"LATAM": INK_FILL, "Europe": ACCENT, "Pacific Asia": SLATE, "USCA": LIGHT,
-                  "Africa": RUST}
 
 SL_Y, SL_H = 74, 84
 # The period card is the wider of the pair: 'Aug 2018 to Aug 2023' needs about 160px of text
@@ -540,21 +541,18 @@ def page_overview() -> tuple[dict, list[dict]]:
         "Orders and delivery, January 2015 to January 2018",
         "65,752 orders from a sports and outdoor retailer shipping to 164 countries. Sales are "
         "net of discount on orders that shipped - the source's 'Sales' column is neither. "
-        "Delivery is counted in orders, not lines. Every figure follows the year slicer.",
+        "Delivery is counted in orders, not lines. The cards show the last twelve months in view.",
         "01 / OVERVIEW",
     )
     v += year_controls("Ovr")
 
-    v.append(kpi_card("vKpiOvr", 24, 176, 1392, 92, 500, [
-        m("Net Sales", "Net sales, shipped orders"),
-        m("Orders", "Orders"),
-        m("Margin %", "Margin"),
-        m("Late Rate %", "Shipped late"),
-        m("Cancellation Rate %", "Cancelled"),
-    ], icons=["coin", "cart", "percent", "clock", "cancel"]))
+    # Markup and measures in html_panels.py.
+    v.append(milestone_html.html(
+        "vKpiOvr", 24, 176, 1392, milestone_kpi.HEIGHT, 500, html_panels.ENTITY, html_panels.CARDS_MEASURE,
+        milestone_kpi.CSS, "Cards: net sales, orders, margin, late and cancelled, each with the change on the year before and both years by month.", "Nothing matches these choices."))
 
     v.append(chart(
-        "vTrend", "lineChart", 24, 284, 900, 300, 600,
+        "vTrend", "lineChart", 24, 364, 900, 248, 600,
         MONTH, [m("Net Sales")],
         "Net sales by month",
         "Level for 33 months, then a new generator from October 2017 - page 5 shows the join",
@@ -562,7 +560,7 @@ def page_overview() -> tuple[dict, list[dict]]:
     ))
 
     v.append(table_visual(
-        "vYears", 940, 284, 476, 300, 610,
+        "vYears", 940, 364, 476, 248, 610,
         [
             column("Date", "Year"),
             m("Orders", "Orders"),
@@ -577,7 +575,7 @@ def page_overview() -> tuple[dict, list[dict]]:
     ))
 
     v.append(chart(
-        "vDept", "barChart", 24, 600, 452, 276, 620,
+        "vDept", "barChart", 24, 628, 452, 248, 620,
         column("Product", "Department"), [m("Net Sales")],
         "Net sales by department",
         "Fan shop and apparel are two thirds of the book",
@@ -587,7 +585,7 @@ def page_overview() -> tuple[dict, list[dict]]:
     ))
 
     v.append(chart(
-        "vModeLate", "barChart", 492, 600, 452, 276, 630,
+        "vModeLate", "barChart", 492, 628, 452, 248, 630,
         column("Shipping Mode", "Shipping Mode"), [m("Late Rate %", "Late")],
         "Share of shipped orders delivered late, by mode",
         tooltips=[m("Shipped Orders", "Shipped"), m("Average Promised Days", "Promised"),
@@ -598,7 +596,7 @@ def page_overview() -> tuple[dict, list[dict]]:
     ))
 
     v.append(note(
-        "vFirstClass", 960, 600, 456, 276, 640,
+        "vFirstClass", 960, 628, 456, 248, 640,
         "First Class is never on time",
         ["It promises one day and takes two - on every one of its 9,602 shipped orders. The "
          "premium mode is the only one with a 100% late rate.",
@@ -786,15 +784,11 @@ def page_markets() -> tuple[dict, list[dict]]:
         m("Late Rate %", "Shipped late"),
     ], icons=["cart", "coin", "receipt", "people", "clock"]))
 
-    v.append(chart(
-        "vCalendar", "hundredPercentStackedColumnChart", 24, 284, 900, 300, 600,
-        MONTH, [m("Orders")],
-        "Share of each month's orders by market",
-        "LATAM, then Europe, then Pacific Asia, then the US: the market is a calendar",
-        series=column("Geography", "Market", active=False),
-        sort=MONTH_SORT, colours=value_colours("Geography", "Market", MARKET_COLOURS),
-        show_legend=True,
-    ))
+    # One row per market, one cell per month: markup and measure in html_panels.py.
+    v.append(milestone_html.html(
+        "vRelay", 24, 284, 900, 300, 600, html_panels.ENTITY, html_panels.RELAY_MEASURE, html_panels.RELAY_CSS,
+        "A timeline: the share of net sales each market took, by month. In most months one market has all of it.",
+        "No sales match these choices."))
 
     v.append(table_visual(
         "vMarkets", 940, 284, 476, 300, 610,
@@ -1009,7 +1003,8 @@ def visual_titles(visuals: list[dict]) -> list[str]:
     """rh.chart_titles, also reading the chart types this report uses that it does not list."""
     alias = {"clusteredBarChart": "barChart", "hundredPercentStackedColumnChart": "columnChart"}
     return rh.chart_titles([{**v, "visual": {**v["visual"], "visualType": alias.get(
-        v["visual"]["visualType"], v["visual"]["visualType"])}} for v in visuals])
+        v["visual"]["visualType"], v["visual"]["visualType"])}}
+        for v in milestone_kpi.titled(visuals, html_panels.HELP)])
 
 
 # The calendar's titles are measures, so its list is written here.
@@ -1105,7 +1100,7 @@ HELP = rh.ReportInfo(
         "Data quality has no slicer. The Calendar has its own Month and Year dropdowns.",
     ],
     colour_notes=[
-        "Where a chart colours shipping modes or markets, each has a fixed colour. First Class is orange.",
+        "Where a chart colours shipping modes or markets, each has a fixed colour. First Class is orange. On Markets, deeper orange is a bigger share.",
         "Net sales is black. The late-rate line is orange.",
         "Calendar shade: darker means more late orders, in fifths of the cells shown.",
         "On the calendar cards a rise in late orders is red and a fall green, because more is "

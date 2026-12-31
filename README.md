@@ -29,7 +29,7 @@ pull request.
 | Misnamed columns | `Order Profit Per Order` is per line; `Benefit per order` and `Sales per customer` are exact copies of other columns | Duplicates dropped, names corrected in the model |
 | The late flag is a status | `Late_delivery_risk` is 1 exactly when Delivery Status is "Late delivery"; 1,650 cancelled orders are late by their own dates but never flagged | Delivery measures use the status and exclude cancellations; the naive day-based rate is shown for comparison |
 | The last four months are a different generator | From 3 October 2017: one line per order (was 1-5), 68-69 orders a day, 100 of 101 products replaced by 17 new ones | Flagged on the date table as a separate series; shown on its own page |
-| Market is a calendar | In 26 of 37 months every order goes to a single market | Shown as a chart; no market comparison is built on it |
+| Market is a calendar | In 26 of 37 months every order goes to a single market | Shown as a relay on page 04; no market comparison is built on it |
 | Payment type decides order status | Cash is always Closed; every suspected fraud is a bank transfer | Recorded; no fraud pattern read into it |
 | Countries in Spanish | "Estados Unidos", "Alemania", "Reino Unido" | Translated in `etl/country_names.py`; the build fails on an unknown name |
 | Discount rate disagrees with discount amount | 10,029 lines differ by up to $10 | Measures use the amounts, which reconcile to the line total |
@@ -107,6 +107,19 @@ exactly the same days; only the line moves.
 `etl/checks/verify_track.dax`: 25 checks that the model returns exactly that HTML, for all years
 and for each one.
 
+## Headline cards and the market relay
+
+Page 01 opens with five cards, and page 04 has a row for each market and a square for each month,
+deeper orange for a bigger share of the month's net sales. Both are DAX measures that return HTML, like page 07.
+
+- **Each card is the latest twelve months in view against the twelve before**, so a slicer never leaves
+  a part-year compared with a full one. Where there is no earlier year the card says so.
+- **What they give up.** They do not sort, export or cross-filter. The tables and slicers are native.
+
+`etl/html_panels.py` holds the templates and the stylesheet. `etl/html_panels_preview.py` works every
+figure out again in pandas, draws the panels without Power BI and writes
+`etl/checks/verify_html_panels.dax`: 25 checks that the model returns exactly that HTML, for the slicer choices listed in the file.
+
 ## Build
 
 ```
@@ -114,6 +127,7 @@ python etl/build_star_schema.py --source <folder holding DataCoSupplyChainDatase
 python etl/build_model.py            # TMDL - partitions read data/ from this repo on GitHub
 python etl/build_report.py           # PBIR
 python etl/track_preview.py          # page 07: check its HTML, write its DAX checks
+python etl/html_panels_preview.py    # pages 01 and 04: the same
 powershell -File etl/check_tmdl.ps1  # parse the TMDL with Desktop's own serializer
 ```
 
@@ -141,10 +155,10 @@ metadata with `INFO.VIEW.MEASURES()` at refresh, so the page lists every measure
 description stored on it, its formula line by line, the measures it is built from and everything
 that calls it. Pick a measure and it says what else moves if that measure changes.
 
-- 88 measures, all with a written description (37 had none before this page). The
+- 90 measures, all with a written description (37 had none before this page). The
   build fails on a measure without one.
-- 117 calls from one measure to another, found in DAX by searching each formula for the other
-  names. The same parse written independently in Python finds the same 117.
+- 123 calls from one measure to another, found in DAX by searching each formula for the other
+  names. The same parse written independently in Python finds the same 123.
 - The formula is split into one row per line (`PATHITEM` over the line breaks) because a formula
   in a single cell cannot scroll.
 
